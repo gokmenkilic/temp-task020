@@ -93,6 +93,8 @@ To evaluate core performance, we will need two numbers:
 - The **obtained single-core peak performance** your code actually
   achieves
 
+<!-- Below command could change a `likwid-bench` directly rather than using the code-->
+
 ```bash
 likwid-perfctr -f -C 0 -g FLOPS_DP ./code
 ```

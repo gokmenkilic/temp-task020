@@ -7,7 +7,7 @@ exercises: 10 # exercise time in minutes
 :::::::::::::::::::::::::::::::::::::: questions 
 
 - How a code scale across a whole node?
-- How do we interprate parallelism by using performance analysis tools? #fixme (performance anlaysis tools something meant to default per lesson where added user profiles on Azimuth)
+- How do we interprate parallelism by using microbenchmarks
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
@@ -19,15 +19,14 @@ exercises: 10 # exercise time in minutes
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-After learning how to learn our codes utulize in a single core, now we can dig into node level performance analysis. We also called it "intra node" which means basically inside the node. At this point, we will touch practice of Amdalh's Law again weather our code make good use of parallelisation or not. To understand this we can benefit from below graph.
+After learning how to learn our codes utulize in a single core, now we can dig into node level performance analysis. We also called it "intra node" which means basically inside the node. At this point, we willtouch practice of Amdalh's Law again weather our code make good use of parallelisation or not. To understand this we can benefit from below graph.
  
 ![Desicion Graph](episodes/fig/DesicionGraph.png){alt='Desicion Graph'}
 
+#fixme Probably an example that fits in the caches and larger than caches will be a good example. Increasing number of tasks and seeing performance worth to compare the intial version of code.
 :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
 
-Select the appropriate kernel to let you generate perforamnce analysis backend within Moodle service.
-
-#fixme add kernel info from Azimuth 
+<!-- This could be possible via multicontainer working within Azimuth.--> 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 

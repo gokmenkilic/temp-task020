@@ -99,8 +99,6 @@ likwid-perfctr -f -C 0 -g FLOPS_DP ./code
 Above command will pin our code's serial run to the first physical core and
 measures double precision floating point throughput.
 
-
-
 ## Core performance ratio
 
 The core performance ratio is:

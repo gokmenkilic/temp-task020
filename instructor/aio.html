@@ -777,7 +777,7 @@ representative for the case study.</li>
 <button class="accordion-button instructor-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstructor1" aria-expanded="false" aria-controls="collapseInstructor1">
   <h3 class="accordion-header" id="headingInstructor1">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="edit-2"></i></div> Instructor Note </h3>
 </button>
-<div id="collapseInstructor1" class="accordion-collapse collapse" data-bs-parent="#accordionInstructor1" aria-labelledby="headingInstructor1">
+<div id="collapseInstructor1" class="accordion-collapse collapse" aria-labelledby="headingInstructor1" data-bs-parent="#accordionInstructor1">
 <div class="accordion-body">
 <p>This part of section related how to use Cosma Azimuth system.</p>
 </div>
@@ -808,7 +808,7 @@ problem size.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <p><strong>1.</strong> No, it’s missing two things the checklist asks
 for.</p>
@@ -1045,7 +1045,7 @@ hardware can theoretically deliver</li>
 <li>The <strong>obtained single-core peak performance</strong> your code
 actually achieves</li>
 </ul>
-<div class="codewrapper sourceCode" id="cb2">
+<!-- Below command could change a `likwid-bench` directly rather than using the code--><div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="ex">likwid-perfctr</span> <span class="at">-f</span> <span class="at">-C</span> 0 <span class="at">-g</span> FLOPS_DP ./code</span></code></pre>
@@ -1197,7 +1197,7 @@ any links that you are not going to use.
  -->
 </section></section><section id="aio-04-intra-node"><p>Content from <a href="04-intra-node.html">Intra node level benchmarking</a></p>
 <hr>
-<p>Last updated on 2026-10-16 |
+<p>Last updated on 2026-12-04 |
 
         <a href="https://github.com/gokmenkilic/temp-task020/edit/main/episodes/04-intra-node.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 50 minutes</p>
@@ -1213,9 +1213,7 @@ any links that you are not going to use.
 <h3 class="card-title">Questions</h3>
 <ul>
 <li>How a code scale across a whole node?</li>
-<li>How do we interprate parallelism by using performance analysis
-tools? #fixme (performance anlaysis tools something meant to default per
-lesson where added user profiles on Azimuth)</li>
+<li>How do we interprate parallelism by using microbenchmarks</li>
 </ul>
 </div>
 </div>
@@ -1240,24 +1238,16 @@ architecture</li>
 <p>After learning how to learn our codes utulize in a single core, now
 we can dig into node level performance analysis. We also called it
 “intra node” which means basically inside the node. At this point, we
-will touch practice of Amdalh’s Law again weather our code make good use
+willtouch practice of Amdalh’s Law again weather our code make good use
 of parallelisation or not. To understand this we can benefit from below
 graph.</p>
 <figure><img src="../fig/DesicionGraph.png" alt="Desicion Graph" class="figure mx-auto d-block"><div class="figcaption">Desicion Graph</div>
-</figure><div id="accordionInstructor1" class="accordion instructor-note accordion-flush">
-<div class="accordion-item">
-<button class="accordion-button instructor-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstructor1" aria-expanded="false" aria-controls="collapseInstructor1">
-  <h3 class="accordion-header" id="headingInstructor1">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="edit-2"></i></div> Instructor Note </h3>
-</button>
-<div id="collapseInstructor1" class="accordion-collapse collapse" data-bs-parent="#accordionInstructor1" aria-labelledby="headingInstructor1">
-<div class="accordion-body">
-<p>Select the appropriate kernel to let you generate perforamnce
-analysis backend within Moodle service.</p>
-<p>#fixme add kernel info from Azimuth</p>
-</div>
-</div>
-</div>
-</div>
+</figure><p>#fixme Probably an example that fits in the caches and larger than
+caches will be a good example. Increasing number of tasks and seeing
+performance worth to compare the intial version of code.
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+instructor</p>
+<p>::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::</p>
 <figure><img src="../fig/decision-graph.png" alt="Flowchart. A box reading &quot;Identify parallelism in the code&quot; leads to a diamond reading &quot;Compare theoretical parallelism to observed parallelism&quot;. Two arrows leave the diamond: one to &quot;Tasks are too small&quot; and one to &quot;Tasks serialize each other&quot;." class="figure mx-auto d-block"><div class="figcaption">Decision graph for intra-node analysis. Start by
 identifying parallelism in the code, then compare theoretical
 parallelism to observed parallelism. If they disagree, the cause is
@@ -1294,7 +1284,7 @@ even though all threads look busy.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <p><strong>Code A: tasks are too small.</strong> Concurrency is high,
 but creating and cleaning up each task costs more than the work inside
@@ -1557,7 +1547,7 @@ of 100% - %80 efficiency.</p>
 <button class="accordion-button instructor-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstructor1" aria-expanded="false" aria-controls="collapseInstructor1">
   <h3 class="accordion-header" id="headingInstructor1">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="edit-2"></i></div> Instructor Note </h3>
 </button>
-<div id="collapseInstructor1" class="accordion-collapse collapse" data-bs-parent="#accordionInstructor1" aria-labelledby="headingInstructor1">
+<div id="collapseInstructor1" class="accordion-collapse collapse" aria-labelledby="headingInstructor1" data-bs-parent="#accordionInstructor1">
 <div class="accordion-body">
 <p>Make sure that you are running example code in right kernel. If you
 spot anything odd to initilaze your kernel please kill and close all
@@ -1596,7 +1586,7 @@ runs over several physically separate nodes count as inter-node.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <p>#fixme: probably some profiling with vtune can go here - not sure how
 it can squeeze plots, maybe sort of utulization or hotspot?</p>
@@ -1810,7 +1800,7 @@ multiple GPUs is out of scope.</p>
 <button class="accordion-button instructor-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstructor1" aria-expanded="false" aria-controls="collapseInstructor1">
   <h3 class="accordion-header" id="headingInstructor1">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="edit-2"></i></div> Instructor Note </h3>
 </button>
-<div id="collapseInstructor1" class="accordion-collapse collapse" aria-labelledby="headingInstructor1" data-bs-parent="#accordionInstructor1">
+<div id="collapseInstructor1" class="accordion-collapse collapse" data-bs-parent="#accordionInstructor1" aria-labelledby="headingInstructor1">
 <div class="accordion-body">
 <p>We’re targeting to use Nvidia RTX 6000 on Azimuth cloud system as you
 do not have install any software for this lesson.</p>
@@ -1855,7 +1845,7 @@ run it on an H200. What do you need to check and change first?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p>You need to check the compute capability of H200. (<a href="https://developer.nvidia.com/cuda/gpus" class="external-link">NVIDIA compute
 capability</a>). For the H200 we need to add <code>-code=sm_90</code> to
@@ -1978,7 +1968,7 @@ second as same idea as on rubrics benchmark classification.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <ol style="list-style-type: decimal">
 <li>xx operations.</li>
@@ -1995,7 +1985,7 @@ second as same idea as on rubrics benchmark classification.</p>
 <button class="accordion-button instructor-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstructor2" aria-expanded="false" aria-controls="collapseInstructor2">
   <h3 class="accordion-header" id="headingInstructor2">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="edit-2"></i></div> Instructor Note </h3>
 </button>
-<div id="collapseInstructor2" class="accordion-collapse collapse" aria-labelledby="headingInstructor2" data-bs-parent="#accordionInstructor2">
+<div id="collapseInstructor2" class="accordion-collapse collapse" data-bs-parent="#accordionInstructor2" aria-labelledby="headingInstructor2">
 <div class="accordion-body">
 <ul>
 <li>

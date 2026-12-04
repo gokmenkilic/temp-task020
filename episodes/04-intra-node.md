@@ -23,6 +23,7 @@ After learning how to learn our codes utulize in a single core, now we can dig i
  
 ![Desicion Graph](episodes/fig/DesicionGraph.png){alt='Desicion Graph'}
 
+#fixme Probably an example that fits in the caches and larger than caches will be a good example. Increasing number of tasks and seeing performance worth to compare the intial version of code.
 :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
 
 <!-- This could be possible via multicontainer working within Azimuth.--> 

@@ -21,8 +21,8 @@ exercises: 10 # exercise time in minutes
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-After learning how to learn our codes utulize in a single core, now we can dig into node level performance analysis. We also called it "intra node" which means basically inside the node. At this point, we willtouch practice of Amdalh's Law again weather our code make good use of parallelisation or not. To understand this we can benefit from below graph.
- 
+Now that we have learned how well our code uses a single core, we can move on to node level performance analysis. This is also called "intra-node" analysis, which simply means analysis within a single node. Here we return to Amdahl's Law in practice, to see whether our code makes good use of parallelisation. The decision graph below helps us to understand this. 
+
 ![Desicion Graph](episodes/fig/DesicionGraph.png){alt='Desicion Graph'}
 
 #fixme Probably an example that fits in the caches and larger than caches will be a good example. Increasing number of tasks and seeing performance worth to compare the intial version of code.
@@ -85,6 +85,8 @@ how the code scales, and then ask what that scaling says about how much
 of the code is actually parallel.
 
 Amdahl's Law, from Episode 1, models the runtime on $p$ threads as:
+
+<!-- Double check the notation below.-->
 
 $t(p) = t(1)\left(\dfrac{f_{intra}}{p} + (1 - f_{intra})\right)$
 
@@ -153,6 +155,8 @@ $p = 16$. The estimated $f_{intra}$ drifts downwards as $p$ grows, and hence
 the model does not represent the code well enough. The runtime has flattened, which
 is a sign of overhead or lack of concurrency rather than a fixed serial
 fraction.
+
+<!-- Babelstream example can go here.-->
 
 ## Evaluation
 

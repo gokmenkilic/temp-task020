@@ -64,19 +64,16 @@ As we mention in the preparation episode, a benchmark needs to be set up the env
 
 - We also need to know the performance our program actually achieves on the machine where we run the executable.
 
-<!--Continue from here-->
 
-Recall the `deploy.sh` pattern from the Preparation episode this is
+Recall the `deploy.sh` pattern from the Preparation episode: this is
 exactly where a core level benchmark run. Once the code is
-built, you'd run a peak performance pinned to a single
-core, rather than the all program:
+built, you first measure the hardware's peak performance on a single pinned core, before running the whole program:
 
 ```bash
 ## Running single core level peak performance check
 likwid-bench -t peakflops -w S0:16kB:1
 ```
-Above command pins the application the `peakflops` benchmark to a single core on the
-first socket (`S0`), via a data half the size of the L1 cache. This method allows us to avoid memory effects and pinned on compute.
+The command above runs the `peakflops` benchmark pinned to a single core on the first socket (`S0`), using a data set half size of the L1 cache. This avoids memort effects, so we measure compute performance only.
 
 ::::::::::::::::::::::::::::::::::::: callout
 

@@ -7,15 +7,17 @@ exercises: 10 # exercise time in minutes
 :::::::::::::::::::::::::::::::::::::: questions 
 
 - How a code scale across a whole node?
-- How do we interprate parallelism by using microbenchmarks
+- How do we interpret parallelism using microbenchmarks?
 ::::::::::::::::::::::::::::::::::::::::::::::::
+
+<!-- Babelstream thread scaling...-->
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Understanding scalability before running a whole node test
-- Distinguish parallesiation of code frantions and identify their scaling
-- Providing guidance on code's behaviour on a pre-defined architecture
-- Evaluation of Amdahl's Law and blancing the performance
+- Understanding how a code scales before running a whole node test.
+- Distinguish the parallel and serial fractions of a code and identify how each scales.
+- Describe a code's behaviour on a given architecture.
+- Evaluate a code's scaling with Amdajl's Law and identify causes of imbalance.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 

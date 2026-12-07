@@ -77,7 +77,7 @@ The command above runs the `peakflops` benchmark pinned to a single core on the 
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-As we mention earlier it is worth to check you have using weather project code or partition submit your job or you interactively using the hardware. Because sharing resources on login node may cause you have not quite right numbers for result. Therefore we usally reccomend you have a exculise node access while running your benchmarks.
+As we mention earlier, it is worth to checking whether you are using a project account or partition to submit your job, or using the hardware interactively. Sharing resources, for example on login, may give you inaccurate results. Therefore, we usally reccommend exculisive access to a node running your benchmarks. ode may cause you have not quite right numbers for result. 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 

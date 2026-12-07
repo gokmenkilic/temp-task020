@@ -83,11 +83,11 @@ As we mention earlier, it is worth to checking whether you are using a project a
 
 ## Evaluation
 
-To evaluate core performance, we will need two numbers:
+To evaluate core performance, we need two numbers:
 
-- The **maximum single-core peak performance** the hardware can
-  theoretically deliver
-- The **obtained single-core peak performance** your code actually
+- The maximum single-core peak performance the hardware can
+  theoretically deliver,
+- The obtained single-core peak performance your code actually
   achieves
 
 <!-- Below command could change a `likwid-bench` directly rather than using the code-->
@@ -95,8 +95,7 @@ To evaluate core performance, we will need two numbers:
 ```bash
 likwid-perfctr -f -C 0 -g FLOPS_DP ./code
 ```
-Above command will pin our code's serial run to the first physical core and
-measures double precision floating point throughput.
+The command above pins out code's serial run to the first physical core and measures its double precision floating point throughput.
 
 ## Core performance ratio
 
@@ -112,7 +111,7 @@ Classified as:
 | $0.6 \leq C_{core} < 0.8$ | Yellow | Not making full use of the hardware |
 | $C_{core} < 0.6$ |  Red | Core compute performance is poor |
 
-Note that above is normalised againist scalar peak. Due to some routines can not be vectorized, scalar peak used.
+Note that $C_{Core}$ is normalised against the scalar peak, becasuse some routines cannot be vectorised.
 
 ::::::::::::::::::::::::::::::::::::: challenge
 

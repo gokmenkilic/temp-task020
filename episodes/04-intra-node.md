@@ -172,16 +172,11 @@ parallelised.
 3. **The model does not fit.** A typical sign is a runtime that scales
 well up to some thread count.
 
-<!-- Contunie from here-->
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-Amdahl's Law assumes a code is either perfectly parallel or perfectly
-serial. However, in scientific codes also have small loops and tasks that do not scale,
-critical sections that force serialisation, and thread
-overhead that grows with $p$. Therefore the estimated
-$f_{intra}$ is an *effective* parallel fraction, something you observe,
-not a literal split of your source code.
+Amdahl's Law assumes that evrey part of a code is eiher perfectly parallel or perfectly
+serial. Real scientific codes, however, also have small loops and tasks that do no scale,critical sections that force serialisation, and thread grows with $p$. The estimated $f_{intra} is therefore an effective parallel fraction: something you observe, not literal split of your source code. 
 
 :::::::::::::::::::::::::::::::::::::::::::::
 

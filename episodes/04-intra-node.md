@@ -172,6 +172,8 @@ parallelised.
 3. **The model does not fit.** A typical sign is a runtime that scales
 well up to some thread count.
 
+<!-- Contunie from here-->
+
 ::::::::::::::::::::::::::::::::::::: callout
 
 Amdahl's Law assumes a code is either perfectly parallel or perfectly

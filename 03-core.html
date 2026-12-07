@@ -362,7 +362,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Core Level Benchmarking</h1>
-        <p>Last updated on 2026-12-04 |
+        <p>Last updated on 2026-12-07 |
 
         <a href="https://github.com/gokmenkilic/temp-task020/edit/main/episodes/03-core.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -460,20 +460,20 @@ peak performance you need to run on a dedicated core of a compute
 node.</li>
 </ul><!--Requesting a node with an exculisive access can go here --><ul><li>We also need to know the performance our program actually achieves
 on the machine where we run the executable.</li>
-</ul><!--Continue from here--><p>Recall the <code>deploy.sh</code> pattern from the Preparation
-episode this is exactly where a core level benchmark run. Once the code
-is built, you’d run a peak performance pinned to a single core, rather
-than the all program:</p>
+</ul><p>Recall the <code>deploy.sh</code> pattern from the Preparation
+episode: this is exactly where a core level benchmark run. Once the code
+is built, you first measure the hardware’s peak performance on a single
+pinned core, before running the whole program:</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="co">## Running single core level peak performance check</span></span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="ex">likwid-bench</span> <span class="at">-t</span> peakflops <span class="at">-w</span> S0:16kB:1</span></code></pre>
 </div>
-<p>Above command pins the application the <code>peakflops</code>
-benchmark to a single core on the first socket (<code>S0</code>), via a
-data half the size of the L1 cache. This method allows us to avoid
-memory effects and pinned on compute.</p>
+<p>The command above runs the <code>peakflops</code> benchmark pinned to
+a single core on the first socket (<code>S0</code>), using a data set
+half size of the L1 cache. This avoids memort effects, so we measure
+compute performance only.</p>
 <div id="callout1" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
@@ -481,27 +481,28 @@ memory effects and pinned on compute.</p>
 <span class="callout-header">Callout</span>
 <div class="callout-inner">
 <div class="callout-content">
-<p>As we mention earlier it is worth to check you have using weather
-project code or partition submit your job or you interactively using the
-hardware. Because sharing resources on login node may cause you have not
-quite right numbers for result. Therefore we usally reccomend you have a
-exculise node access while running your benchmarks.</p>
+<p>As we mention earlier, it is worth to checking whether you are using
+a project account or partition to submit your job, or using the hardware
+interactively. Sharing resources, for example on login, may give you
+inaccurate results. Therefore, we usally reccommend exculisive access to
+a node running your benchmarks. ode may cause you have not quite right
+numbers for result.</p>
 </div>
 </div>
 </div>
 </section><section><h2 class="section-heading" id="evaluation">Evaluation<a class="anchor" aria-label="anchor" href="#evaluation"></a></h2>
-<hr class="half-width"><p>To evaluate core performance, we will need two numbers:</p>
-<ul><li>The <strong>maximum single-core peak performance</strong> the
-hardware can theoretically deliver</li>
-<li>The <strong>obtained single-core peak performance</strong> your code
-actually achieves</li>
+<hr class="half-width"><p>To evaluate core performance, we need two numbers:</p>
+<ul><li>The maximum single-core peak performance the hardware can
+theoretically deliver,</li>
+<li>The obtained single-core peak performance your code actually
+achieves</li>
 </ul><!-- Below command could change a `likwid-bench` directly rather than using the code--><div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="ex">likwid-perfctr</span> <span class="at">-f</span> <span class="at">-C</span> 0 <span class="at">-g</span> FLOPS_DP ./code</span></code></pre>
 </div>
-<p>Above command will pin our code’s serial run to the first physical
-core and measures double precision floating point throughput.</p>
+<p>The command above pins out code’s serial run to the first physical
+core and measures its double precision floating point throughput.</p>
 </section><section><h2 class="section-heading" id="core-performance-ratio">Core performance ratio<a class="anchor" aria-label="anchor" href="#core-performance-ratio"></a></h2>
 <hr class="half-width"><p>The core performance ratio is:</p>
 <p><span class="math inline">\(C_{core} = \dfrac{\text{obtained peak
@@ -519,8 +520,9 @@ performance}}{\text{maximum peak performance}}\)</span></p>
 </tr><tr><td><span class="math inline">\(C_{core} &lt; 0.6\)</span></td>
 <td>Red</td>
 <td>Core compute performance is poor</td>
-</tr></tbody></table><p>Note that above is normalised againist scalar peak. Due to some
-routines can not be vectorized, scalar peak used.</p>
+</tr></tbody></table><p>Note that <span class="math inline">\(C_{Core}\)</span> is normalised
+against the scalar peak, becasuse some routines cannot be
+vectorised.</p>
 <div id="classify-these-results." class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -530,7 +532,7 @@ routines can not be vectorized, scalar peak used.</p>
 <h3 class="callout-title">Classify these results.</h3>
 <div class="callout-content">
 <p>Three codes were benchmarked for single-core peak performance on the
-same harware, where the hardware’s maximum peak is 40 GFLOPS/s:</p>
+same hardware, where the hardware’s maximum peak is 40 GFLOPS/s:</p>
 <table class="table"><thead><tr><th>Code</th>
 <th>Obtained performance</th>
 </tr></thead><tbody><tr><td>A</td>
@@ -567,7 +569,7 @@ code.</li>
 <td>Red</td>
 </tr></tbody></table><p>Code A is performing well and does not need further investigation at
 this level of benchmark. Code B is worth a double check look. It is not
-clearly broken, but there’s room for improvement. Code C shows a clear
+clearly broken, but there is room for improvement. Code C shows a clear
 issue and should be prioritised for optimisation.</p>
 </div>
 </div>
@@ -580,17 +582,17 @@ issue and should be prioritised for optimisation.</p>
 <h2 class="callout-header">Key Points</h2>
 <div class="callout-inner">
 <div class="callout-content">
-<ul><li>Core level benchmarking starts with obtained peak performance vs the
-hardware’s maximum</li>
+<ul><li>Core level benchmarking starts by comparing the code’s obtained peak
+performance with the hardware’s maximum.</li>
 <li>A good measurement needs a representative benchmark case larger than
-cache, exclusive node access, and pinned thread affinity</li>
+cache, exclusive node access, and pinned thread affinity.</li>
 <li>
 <span class="math inline">\(C_{core} = \text{obtained} /
 \text{maximum peak}\)</span>, classified as green (≥80%), yellow
-(60–80%), or red (&lt;60%)</li>
+(60–80%), or red (&lt;60%).</li>
 <li>
 <span class="math inline">\(C_{core}\)</span> is normalised against
-scalar not vectorised peak</li>
+scalar peak, not the vectorised peak.</li>
 </ul></div>
 </div>
 </div>
@@ -658,8 +660,8 @@ any links that you are not going to use.
   "url": "https://gokmenkilic.github.io/temp-task020/03-core.html",
   "identifier": "https://gokmenkilic.github.io/temp-task020/03-core.html",
   "dateCreated": "2026-08-10",
-  "dateModified": "2026-12-04",
-  "datePublished": "2026-12-04"
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07"
 }
 
   </script><script>

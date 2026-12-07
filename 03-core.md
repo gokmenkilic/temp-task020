@@ -64,33 +64,30 @@ As we mention in the preparation episode, a benchmark needs to be set up the env
 
 - We also need to know the performance our program actually achieves on the machine where we run the executable.
 
-<!--Continue from here-->
 
-Recall the `deploy.sh` pattern from the Preparation episode this is
+Recall the `deploy.sh` pattern from the Preparation episode: this is
 exactly where a core level benchmark run. Once the code is
-built, you'd run a peak performance pinned to a single
-core, rather than the all program:
+built, you first measure the hardware's peak performance on a single pinned core, before running the whole program:
 
 ```bash
 ## Running single core level peak performance check
 likwid-bench -t peakflops -w S0:16kB:1
 ```
-Above command pins the application the `peakflops` benchmark to a single core on the
-first socket (`S0`), via a data half the size of the L1 cache. This method allows us to avoid memory effects and pinned on compute.
+The command above runs the `peakflops` benchmark pinned to a single core on the first socket (`S0`), using a data set half size of the L1 cache. This avoids memort effects, so we measure compute performance only.
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-As we mention earlier it is worth to check you have using weather project code or partition submit your job or you interactively using the hardware. Because sharing resources on login node may cause you have not quite right numbers for result. Therefore we usally reccomend you have a exculise node access while running your benchmarks.
+As we mention earlier, it is worth to checking whether you are using a project account or partition to submit your job, or using the hardware interactively. Sharing resources, for example on login, may give you inaccurate results. Therefore, we usally reccommend exculisive access to a node running your benchmarks. ode may cause you have not quite right numbers for result. 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ## Evaluation
 
-To evaluate core performance, we will need two numbers:
+To evaluate core performance, we need two numbers:
 
-- The **maximum single-core peak performance** the hardware can
-  theoretically deliver
-- The **obtained single-core peak performance** your code actually
+- The maximum single-core peak performance the hardware can
+  theoretically deliver,
+- The obtained single-core peak performance your code actually
   achieves
 
 <!-- Below command could change a `likwid-bench` directly rather than using the code-->
@@ -98,8 +95,7 @@ To evaluate core performance, we will need two numbers:
 ```bash
 likwid-perfctr -f -C 0 -g FLOPS_DP ./code
 ```
-Above command will pin our code's serial run to the first physical core and
-measures double precision floating point throughput.
+The command above pins out code's serial run to the first physical core and measures its double precision floating point throughput.
 
 ## Core performance ratio
 
@@ -115,14 +111,14 @@ Classified as:
 | $0.6 \leq C_{core} < 0.8$ | Yellow | Not making full use of the hardware |
 | $C_{core} < 0.6$ |  Red | Core compute performance is poor |
 
-Note that above is normalised againist scalar peak. Due to some routines can not be vectorized, scalar peak used.
+Note that $C_{Core}$ is normalised against the scalar peak, becasuse some routines cannot be vectorised.
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
 ### Classify these results. 
 
 Three codes were benchmarked for single-core peak performance on the
-same harware, where the hardware's maximum peak is 40 GFLOPS/s:
+same hardware, where the hardware's maximum peak is 40 GFLOPS/s:
 
 | Code | Obtained performance |
 |---|---|
@@ -147,17 +143,17 @@ same harware, where the hardware's maximum peak is 40 GFLOPS/s:
 
 Code A is performing well and does not need further investigation at this
 level of benchmark. Code B is worth a double check look. It is not clearly broken, but
-there's room for improvement. Code C shows a clear issue and should be
+there is room for improvement. Code C shows a clear issue and should be
 prioritised for optimisation.
 ::::::::::::::::::::::::::::::::::::
 :::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
-- Core level benchmarking starts with obtained peak performance vs the hardware's maximum
-- A good measurement needs a representative benchmark case larger than cache, exclusive node access, and pinned thread affinity
-- $C_{core} = \text{obtained} / \text{maximum peak}$, classified as green (≥80%), yellow (60–80%), or red (<60%)
-- $C_{core}$ is normalised against scalar not vectorised peak
+- Core level benchmarking starts by comparing the code's obtained peak performance with the hardware's maximum.
+- A good measurement needs a representative benchmark case larger than cache, exclusive node access, and pinned thread affinity.
+- $C_{core} = \text{obtained} / \text{maximum peak}$, classified as green (≥80%), yellow (60–80%), or red (<60%).
+- $C_{core}$ is normalised against scalar peak, not the vectorised peak.
 
 :::::::::::::::::::::::::::::::::::::::::::::::::
 

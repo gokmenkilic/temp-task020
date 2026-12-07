@@ -7,20 +7,22 @@ exercises: 10 # exercise time in minutes
 :::::::::::::::::::::::::::::::::::::: questions 
 
 - How a code scale across a whole node?
-- How do we interprate parallelism by using microbenchmarks
+- How do we interpret parallelism using microbenchmarks?
 ::::::::::::::::::::::::::::::::::::::::::::::::
+
+<!-- Babelstream thread scaling...-->
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Understanding scalability before running a whole node test
-- Distinguish parallesiation of code frantions and identify their scaling
-- Providing guidance on code's behaviour on a pre-defined architecture
-- Evaluation of Amdahl's Law and blancing the performance
+- Understanding how a code scales before running a whole node test.
+- Distinguish the parallel and serial fractions of a code and identify how each scales.
+- Describe a code's behaviour on a given architecture.
+- Evaluate a code's scaling with Amdajl's Law and identify causes of imbalance.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-After learning how to learn our codes utulize in a single core, now we can dig into node level performance analysis. We also called it "intra node" which means basically inside the node. At this point, we willtouch practice of Amdalh's Law again weather our code make good use of parallelisation or not. To understand this we can benefit from below graph.
- 
+Now that we have learned how well our code uses a single core, we can move on to node level performance analysis. This is also called "intra-node" analysis, which simply means analysis within a single node. Here we return to Amdahl's Law in practice, to see whether our code makes good use of parallelisation. The decision graph below helps us to understand this. 
+
 ![Desicion Graph](episodes/fig/DesicionGraph.png){alt='Desicion Graph'}
 
 #fixme Probably an example that fits in the caches and larger than caches will be a good example. Increasing number of tasks and seeing performance worth to compare the intial version of code.
@@ -83,6 +85,8 @@ how the code scales, and then ask what that scaling says about how much
 of the code is actually parallel.
 
 Amdahl's Law, from Episode 1, models the runtime on $p$ threads as:
+
+<!-- Double check the notation below.-->
 
 $t(p) = t(1)\left(\dfrac{f_{intra}}{p} + (1 - f_{intra})\right)$
 
@@ -152,6 +156,8 @@ the model does not represent the code well enough. The runtime has flattened, wh
 is a sign of overhead or lack of concurrency rather than a fixed serial
 fraction.
 
+<!-- Babelstream example can go here.-->
+
 ## Evaluation
 
 1. **The model fits and $s$ is small (well below 0.2).** The code
@@ -166,22 +172,19 @@ parallelised.
 3. **The model does not fit.** A typical sign is a runtime that scales
 well up to some thread count.
 
+
 ::::::::::::::::::::::::::::::::::::: callout
 
-Amdahl's Law assumes a code is either perfectly parallel or perfectly
-serial. However, in scientific codes also have small loops and tasks that do not scale,
-critical sections that force serialisation, and thread
-overhead that grows with $p$. Therefore the estimated
-$f_{intra}$ is an *effective* parallel fraction, something you observe,
-not a literal split of your source code.
+Amdahl's Law assumes that evrey part of a code is eiher perfectly parallel or perfectly
+serial. Real scientific codes, however, also have small loops and tasks that do no scale,critical sections that force serialisation, and thread grows with $p$. The estimated $f_{intra} is therefore an effective parallel fraction: something you observe, not literal split of your source code. 
 
 :::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
-- Fitting Amdahl's Law to measured strong scaling data gives an effective parallel fraction, $f_{intra} = \dfrac{p\,(S(p)-1)}{S(p)\,(p-1)}$, and the model only fits if this estimate stays stable as $p$ grows
-- Even a small serial fraction costs a lot of efficiency: keeping $E(p) \ge 80\%$ needs $s \le 0.25/(p-1)$, so a 98% parallel code already drops below 80% on 16 threads
-- When parallel work exists in theory but scaling is still poor, compare theoretical and observed parallelism, then use profiling evidence to separate the causes: unbalanced work, tasks that are too small, or tasks that serialise each other
+- Fitting Amdahl's Law to measured strong scaling data gives an effective parallel fraction, $f_{intra} = \dfrac{p\,(S(p)-1)}{S(p)\,(p-1)}$, and the model only fits if this estimate stays stable as $p$ grows.
+- Even a small serial fraction costs a lot of efficiency: keeping $E(p) \ge 80\%$ needs $s \le 0.25/(p-1)$, so a 98% parallel code already drops below 80% on 16 threads.
+- When parallel work exists in theory but scaling is still poor, compare theoretical and observed parallelism, then use profiling evidence to separate the causes: unbalanced work, tasks that are too small, or tasks that serialise each other.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 

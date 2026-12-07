@@ -118,7 +118,7 @@ Note that $C_{Core}$ is normalised against the scalar peak, becasuse some routin
 ### Classify these results. 
 
 Three codes were benchmarked for single-core peak performance on the
-same harware, where the hardware's maximum peak is 40 GFLOPS/s:
+same hardware, where the hardware's maximum peak is 40 GFLOPS/s:
 
 | Code | Obtained performance |
 |---|---|
@@ -143,17 +143,17 @@ same harware, where the hardware's maximum peak is 40 GFLOPS/s:
 
 Code A is performing well and does not need further investigation at this
 level of benchmark. Code B is worth a double check look. It is not clearly broken, but
-there's room for improvement. Code C shows a clear issue and should be
+there is room for improvement. Code C shows a clear issue and should be
 prioritised for optimisation.
 ::::::::::::::::::::::::::::::::::::
 :::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
-- Core level benchmarking starts with obtained peak performance vs the hardware's maximum
-- A good measurement needs a representative benchmark case larger than cache, exclusive node access, and pinned thread affinity
-- $C_{core} = \text{obtained} / \text{maximum peak}$, classified as green (≥80%), yellow (60–80%), or red (<60%)
-- $C_{core}$ is normalised against scalar not vectorised peak
+- Core level benchmarking starts by comparing the code's obtained peak performance with the hardware's maximum.
+- A good measurement needs a representative benchmark case larger than cache, exclusive node access, and pinned thread affinity.
+- $C_{core} = \text{obtained} / \text{maximum peak}$, classified as green (≥80%), yellow (60–80%), or red (<60%).
+- $C_{core}$ is normalised against scalar peak, not the vectorised peak.
 
 :::::::::::::::::::::::::::::::::::::::::::::::::
 

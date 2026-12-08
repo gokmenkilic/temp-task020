@@ -90,14 +90,12 @@ directly; instead, it measures efficiency with the workflow above and calibratio
 
 ## Preperation
 
-Before running a multinode benchmark case, it will identify algoritmic complexity of problem, so that we'll increase the complexity to calibrate number of nodes we'll be using. Let's say an algorithm's cost grows as $O(n^g)$ with problem size $n$.
-For $g = 1$, doubling $n$ doubles the runtime. For $g = 2$, it
-quadruples it. The efficiency becomes:
+Before running a multi-node benchmark case, identify algoritmic complexity of problem, so that you know how to calibrate the problem size for the number of nodes you will use. Suppose an algorithm's cost grows as $0(n^g)$ with problem size $n$. For $g = 1$, doubling $n$ doubles the runtime. For $g = 2$, it quadruples it. The efficiency becomes:
 
 $E_{inter}(p) = \dfrac{t(1)/n_1^{\,g}}{\left(t(p)/n_{inter}^{\,g}\right)\cdot p}$
 
-Here $n_1$ is the problem size on a single node, $n_{inter}$ the size on
-$p$ nodes, and the timings are raw.
+Here $n_1$ is the problem size on a single node, $n_{inter}$ is the size on
+$p$ nodes, and $t(1)$ and $t(p)$ are the measured run times, before any calibration.
 
 ## Evaluation
 

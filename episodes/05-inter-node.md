@@ -7,13 +7,13 @@ exercises: 10 # exercise time in minutes
 :::::::::::::::::::::::::::::::::::::: questions 
 
 - How to make good use of multiple nodes?
-- How we interpret efficency while increasing size of problem?
+- How we interpret efficency as the problem size increases?
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Explain why weak scaling is using to assess performance across multiple nodes rather than strong scaling
-- Calibrate efficiency for changing problem sizes using the algorithm's complexity
+- Explain why weak scaling, rather than stron scaling, is using to assess performance across multiple nodes.
+- Calibrate efficiency for different problem sizes using the algorithm's complexity.
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 When we want to scale up our code across to multiple nodes, there are certain things we have to be extra careful. To prioritise, weak and strong scaling are key metrics to have an idea about how our code perform with multiple nodes. In this lesson, we will use nbody simulation to get better understanding of weak and strong scaling aling with relavant performance metrics. To remind our 80% - 60% rule to say if insufficent or if we increase the problem size it get back to a level of 100% - %80 efficiency. 

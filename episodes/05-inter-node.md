@@ -74,7 +74,7 @@ good behaviour described at the start of this episode.
 
 ::::::::::::::::::::::::::::::::::::::::::::::: callout
 
-Amdahl's Law, from Episode 1, fixes the problem size. Gustafson's Law
+Amdahl's Law, from Episode 1, keeps the problem size fixed. Gustafson's Law
 lets the problem grow with the machine. With $s$ the serial fraction
 of the runtime on the parallel system, the scaled speedup is:
 
@@ -82,9 +82,9 @@ $S(p) = p - s\,(p - 1)$
 
 With $s = 0.02$ on 16 nodes, $S = 15.7$, an efficiency of about 98%.
 A growing problem hides a small serial part, which is why the
-N-body code can scale well when its problem is enlarged with the node
-count. The method in this episode does not use Gustafson's formula
-directly. It measures efficiency with the workflow and calibration above.
+n-body code can scale well when its problem size grows with the number of nodes.
+The method in this episode does not use Gustafson's formula
+directly; instead, it measures efficiency with the workflow above and calibration below.
 
 :::::::::::::::::::::::::::::::::::::::::::::::::::::
 

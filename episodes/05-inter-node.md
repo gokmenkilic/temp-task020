@@ -109,7 +109,7 @@ $C^{60\%}_{inter}$ the number that land between 60% and 80%. The rest of evaluat
 
 Performance metrics describe observed behaviour. They carry no weighting
 against the other rubrics (core, intra-node, GPU, I/O), so deciding
-which way around to tackle first needs input from the people who know the
+which area to tackle first needs input from the people who know the
 code and its science. 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::

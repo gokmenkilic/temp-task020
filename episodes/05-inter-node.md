@@ -27,12 +27,12 @@ Make sure that you are running example code in right kernel. If you spot anythin
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-Running MPI ranks on a single node, with physically shared memory,
-belongs to the intra-node assessment from the previous episode. Only
-runs over several physically separate nodes count as inter-node.
+Running MPI ranks on a single node, where memory is physically shared belongs to the intra-node assessment fromthe previous episode. 
+Only runs across several physically separate nodes as inter-node.
 
 :::::::::::::::::::::::::::::::::::::::::::::
 
+<!-- If we run mpirun in a pod it is still intra node. It owrth to look at using multicontainers how works here.-->
 ::::::::::::::::::::::::::::::::::::: challenge 
 
 #fixme: add running nbody on multiple nodes example

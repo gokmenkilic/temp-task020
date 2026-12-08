@@ -99,12 +99,11 @@ $p$ nodes, and $t(1)$ and $t(p)$ are the measured run times, before any calibrat
 
 ## Evaluation
 
-After increasing node counts and measuring the timings, we should collect every node count
-where we had to increase the problem size. For each one,we'll take the
-efficiency of the larger setup and let $C_{inter}$ be the number of such
-jumps, $C^{80\%}_{inter}$ the number that reach 80% or more, and
-$C^{60\%}_{inter}$ the number that land between 60% and 80%. Rest of evaluation will be as same as our benchmark rubrics idea at [core level benchmarking](episodes/03-core.md).
-
+After increasing node counts and measuring the timings, collect every node count
+at which you had to increase the problem size. For each one, take the
+efficiency of the larger setup. Let $C_{inter}$ be the number of such
+increases, $C^{80\%}_{inter}$ the number that reach 80% or more, and
+$C^{60\%}_{inter}$ the number that land between 60% and 80%. The rest of evaluation will be as same rubric as in [Core Level Benchmarking](03-core.md).
 
 :::::::::::::::::::::::::::::::::::::::::::::: callout
 

@@ -50,7 +50,7 @@ The H200 has compute capability 9.0, so we add `-code=sm_90` to our makefile.
 
 ## Data Collection
 
-To get the observed rate in FLOPS/s we need the number of floating point operations the kernel executed, and its runtime.
+To get the observed rate in FLOP/s we need the number of floating point operations the kernel executed, and its runtime.
 
 On Nvidia GPUs, Nsight Compute (`ncu`) can count the operations:
 
@@ -64,7 +64,7 @@ ncu --metrics "regex:^sm_.*d_op_(d|f[^p]|h).*\\.sum$" --csv \
 ::::::::::::::::::::::::::::::::::::: callout
 
 GPU vendors provides its own profiling tools, with similar but
-different counters. You have to decide which metric you want to see out of profiling your code, and if it is available on the system. 
+different counters. Decide which metric you want from profiling your code, and check that it is available on your system. 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 

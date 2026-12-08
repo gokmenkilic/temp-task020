@@ -35,11 +35,11 @@ Only runs across several physically separate nodes as inter-node.
 <!-- If we run mpirun in a pod it is still intra node. It owrth to look at using multicontainers how works here.-->
 ::::::::::::::::::::::::::::::::::::: challenge 
 
-#fixme: add running nbody on multiple nodes example
+<!-- fixme: add running nbody on multiple nodes example -->
 
 :::::::::::::::::::::::: solution 
 
-#fixme: probably some profiling with vtune can go here - not sure how it can squeeze plots, maybe sort of utulization or hotspot?
+<!-- fixme: probably some profiling with vtune can go here - not sure how it can squeeze plots, maybe sort of utulization or hotspot? -->
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::

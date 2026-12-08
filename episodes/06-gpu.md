@@ -43,7 +43,7 @@ first?
 :::::::::::::::::::::::: solution 
 
 You need to check the compute capability of H200. ([NVIDIA compute capability](https://developer.nvidia.com/cuda/gpus)).
-For the H200 we need to add `-code=sm_90` to our makefile.
+The H200 has compute capability 9.0, so we add `-code=sm_90` to our makefile.
 
 :::::::::::::::::::::::::::::::::
 :::::::::::::::::::::::::::::::::::::::::::::::

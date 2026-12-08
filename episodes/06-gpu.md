@@ -28,11 +28,11 @@ We're targeting to use Nvidia RTX 6000 on Azimuth cloud system as you do not hav
 
 ## Preparation
 
-To prepare our data for GPU benchmark, we need to pay attention several things such as our data, artitecture we will be using and complier versions etc. We can check our benchmark with following steps on GPUs:
+To prepare a GPU benchmark, we need to pay attention several things, such as our data, architecture we will use and complier version. We can check our benchmark with following steps:
 
-1. Every GPU generation has a compute capability where code desigin to build and run on it. We have to tell our code which system we will be using via comptue capability.
-2. To build our code we have to use most effective compiler. Choosing most recent compiler doe not mean you will get more performance. It is always worth to checking with latest compilers however.
-3. Last thing for benchmark preparation deciding our data to represent well on GPU. As with the core measurement, a problem that fits in cache gives unrealistically fast results. We have to check the memory of the benchmark on the GPU to confirm it is big enough.
+1. Every GPU generation has a compute capability, and code is built to run on specific compute capabilities. We tell the compiler which GPU we will be using through its compute capability.
+2. Build the code with the most effective compiler. The most recent compiler does not always give the best performance, but it is always worth checking with the latest one.
+3. Finally, choose data that represents a production run well on the GPU. As with core measurement, a problem that fits in the cache gives unrealistically fast results. Check how much GPU memory the benchmark uses, to confirm that it is big enough. 
 
 ::::::::::::::::::::::::::::::::::::: challenge 
 

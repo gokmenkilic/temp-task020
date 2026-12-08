@@ -81,7 +81,7 @@ The GPU peak performance ratio is:
 
 $C_{GPU} = \dfrac{R_{observed}}{R_{theoretical}}$
 
-Theoretical peak performance can calculate based on operations per second as same idea as on rubrics benchmark classification.
+Theoretical peak performance can be calculated based from the number of operations per second the hardware can execute, following the same idea as the rubric classification in earlier episodes. 
 
 | $C_{GPU}$ | Classification | Meaning |
 |---|---|---|
@@ -91,7 +91,7 @@ Theoretical peak performance can calculate based on operations per second as sam
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-#fixme kernel measurements
+<!-- fixme kernel measurements -->
 
 | Instruction | Count |
 |---|---|
@@ -121,7 +121,7 @@ host setting. Can prepare a pre-collected `out.csv` for the exercise.
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
-- GPU benchmark needs a build for the right architecture with a compatiable compiler, and a problem size larger than the GPU cache.
+- A GPU benchmark needs a build for the right architectur, a compatiable compiler, and a problem size larger than the GPU cache.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 

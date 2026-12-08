@@ -46,17 +46,16 @@ Only runs across several physically separate nodes as inter-node.
 
 ## Workflow
 
-Determine Nbody simulation with following metrics:
+To benchmark the n-body simulation across nodes,follow these steps: 
 
 1. Pick a problem size $n_1$ for single node.
 2. Measure the time $t(1)$.
-3. Increase the number of nodes and measure the timings.
-4. Compute $E_{inter}$ , using the calibrated formula.
+3. Increase the number of nodes, increasing the problem size with them and  measure the timings.
+4. Compute $E_{inter}$ using the calibrated formula.
 5. If $E_{inter} \le 60\%$, increase the problem size and continue
 from there with the larger setup.
 
-How much can we  increase the problem size? It would be as large as the nodes can handle, while keeping each node's
-local memory footprint close to what it was for $n_1$ on a single node.
+How much should we increase the problem size? As much as the nodes can handle, while keeping each node's local memory footprint close to what it was for $n_1$ on a single node.
 
 An illustrative run with $n_1 = 100{,}000$ and $t(1) = 200$ s:
 
@@ -69,9 +68,9 @@ An illustrative run with $n_1 = 100{,}000$ and $t(1) = 200$ s:
 | 16 | 400,000 | 360 | 0.56 |
 | 16, larger problem | 600,000 | 520 | 0.87 |
 
-At 16 nodes efficiency falls under 60%, so the problem is enlarged.
-The bigger problem brings efficiency back above 80%, which is the
-good behaviour as we mentioned at introdcution of this lesson.
+At 16 nodes efficiency falls below 60%, so we enlarge the problem. 
+The larger problem brings efficiency back above 80%, which is the
+good behaviour described at the start of this episode.
 
 ::::::::::::::::::::::::::::::::::::::::::::::: callout
 

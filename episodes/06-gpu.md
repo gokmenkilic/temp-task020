@@ -13,8 +13,8 @@ exercises: 20 # exercise time in minutes
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Preparing a GPU benchmark and using a problem larger than the GPU cache
-- Calculating the observed work rate of a kernel from profiler
+- Preparing a GPU benchmark and using a problem larger than the GPU cache.
+- Calculating the observed work rate of a kernel from profiler measurments.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 

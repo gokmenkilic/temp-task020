@@ -16,7 +16,9 @@ exercises: 10 # exercise time in minutes
 - Calibrate efficiency for different problem sizes using the algorithm's complexity.
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-When we want to scale up our code across to multiple nodes, there are certain things we have to be extra careful. To prioritise, weak and strong scaling are key metrics to have an idea about how our code perform with multiple nodes. In this lesson, we will use nbody simulation to get better understanding of weak and strong scaling aling with relavant performance metrics. To remind our 80% - 60% rule to say if insufficent or if we increase the problem size it get back to a level of 100% - %80 efficiency. 
+When we scale our code up across to multiple nodes, there are some things we need to be especially careful about. Weak and strong scaling are the key measures of how well our code performs on multiple nodes. In this episode, we use the n-body simulation to understand weak and strong scaling better,together with the relevant performance metrics. Recall the rubric form the core level episode: efficiency drops that low, we increase the problem size and check whether efficiency drops that low, we increase the problem size and check efficiency comes back up to 80-100%. 
+
+<!-- nbdoy code is serial, here can use multinode version or finding another code?-->
 
 :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
 

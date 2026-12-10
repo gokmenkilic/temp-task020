@@ -121,7 +121,7 @@ host setting. Can prepare a pre-collected `out.csv` for the exercise.
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
-- A GPU benchmark needs a build for the right architectur, a compatiable compiler, and a problem size larger than the GPU cache.
+- A GPU benchmark needs a build for the right architecture, a compatiable compiler, and a problem size larger than the GPU cache.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 

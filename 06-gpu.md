@@ -13,12 +13,12 @@ exercises: 20 # exercise time in minutes
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Preparing a GPU benchmark and using a problem larger than the GPU cache
-- Calculating the observed work rate of a kernel from profiler
+- Preparing a GPU benchmark and using a problem larger than the GPU cache.
+- Calculating the observed work rate of a kernel from profiler measurments.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-Even though we used performance rubrics accross other lessons, we'll also use it in GPU level benchmarking to see how the code make a good use of hardware. With Nbody simulation, we'll try to investigate how the implementation of code benefit from parallelisim of theGPU. To do that we'll firstly investigate peak perforamnce of our system. We will use the same method as achieved performance divided by theoretical peak. Please note that in this episode we will assess a single GPU, using multiple GPUs is out of scope.
+We've used performance rubric in the previous episodes,and we will use it again here to see how well the code makes use of the hardware. Using the n-body simulation, we will investigate how well the implementation benefits from the parallelism of the GPU. To do that, we first look at the peak performance of our system, and then use the same method as before: achieved performance divided bytheretical peak. In this episode we assess a single GPU; using multiple GPUs is out of scope. 
 
 :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
 
@@ -28,11 +28,11 @@ We're targeting to use Nvidia RTX 6000 on Azimuth cloud system as you do not hav
 
 ## Preparation
 
-To prepare our data for GPU benchmark, we need to pay attention several things such as our data, artitecture we will be using and complier versions etc. We can check our benchmark with following steps on GPUs:
+To prepare a GPU benchmark, we need to pay attention several things, such as our data, architecture we will use and complier version. We can check our benchmark with following steps:
 
-1. Every GPU generation has a compute capability where code desigin to build and run on it. We have to tell our code which system we will be using via comptue capability.
-2. To build our code we have to use most effective compiler. Choosing most recent compiler doe not mean you will get more performance. It is always worth to checking with latest compilers however.
-3. Last thing for benchmark preparation deciding our data to represent well on GPU. As with the core measurement, a problem that fits in cache gives unrealistically fast results. We have to check the memory of the benchmark on the GPU to confirm it is big enough.
+1. Every GPU generation has a compute capability, and code is built to run on specific compute capabilities. We tell the compiler which GPU we will be using through its compute capability.
+2. Build the code with the most effective compiler. The most recent compiler does not always give the best performance, but it is always worth checking with the latest one.
+3. Finally, choose data that represents a production run well on the GPU. As with core measurement, a problem that fits in the cache gives unrealistically fast results. Check how much GPU memory the benchmark uses, to confirm that it is big enough. 
 
 ::::::::::::::::::::::::::::::::::::: challenge 
 
@@ -43,14 +43,14 @@ first?
 :::::::::::::::::::::::: solution 
 
 You need to check the compute capability of H200. ([NVIDIA compute capability](https://developer.nvidia.com/cuda/gpus)).
-For the H200 we need to add `-code=sm_90` to our makefile.
+The H200 has compute capability 9.0, so we add `-code=sm_90` to our makefile.
 
 :::::::::::::::::::::::::::::::::
 :::::::::::::::::::::::::::::::::::::::::::::::
 
 ## Data Collection
 
-To get the observed rate in FLOPS/s we need the number of floating point operations the kernel executed, and its runtime.
+To get the observed rate in FLOP/s we need the number of floating point operations the kernel executed, and its runtime.
 
 On Nvidia GPUs, Nsight Compute (`ncu`) can count the operations:
 
@@ -64,7 +64,7 @@ ncu --metrics "regex:^sm_.*d_op_(d|f[^p]|h).*\\.sum$" --csv \
 ::::::::::::::::::::::::::::::::::::: callout
 
 GPU vendors provides its own profiling tools, with similar but
-different counters. You have to decide which metric you want to see out of profiling your code, and if it is available on the system. 
+different counters. Decide which metric you want from profiling your code, and check that it is available on your system. 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -81,7 +81,7 @@ The GPU peak performance ratio is:
 
 $C_{GPU} = \dfrac{R_{observed}}{R_{theoretical}}$
 
-Theoretical peak performance can calculate based on operations per second as same idea as on rubrics benchmark classification.
+Theoretical peak performance can be calculated based from the number of operations per second the hardware can execute, following the same idea as the rubric classification in earlier episodes. 
 
 | $C_{GPU}$ | Classification | Meaning |
 |---|---|---|
@@ -91,7 +91,7 @@ Theoretical peak performance can calculate based on operations per second as sam
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-#fixme kernel measurements
+<!-- fixme kernel measurements -->
 
 | Instruction | Count |
 |---|---|
@@ -121,7 +121,7 @@ host setting. Can prepare a pre-collected `out.csv` for the exercise.
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
-- GPU benchmark needs a build for the right architecture with a compatiable compiler, and a problem size larger than the GPU cache.
+- A GPU benchmark needs a build for the right architecture, a compatiable compiler, and a problem size larger than the GPU cache.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 

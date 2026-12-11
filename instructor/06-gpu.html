@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="../instructor/aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 69%" aria-valuenow="69" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">69%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 64%" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">64%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -362,7 +362,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>GPU level benchmarking</h1>
-        <p>Last updated on 2026-11-11 |
+        <p>Last updated on 2026-12-11 |
 
         <a href="https://github.com/gokmenkilic/temp-task020/edit/main/episodes/06-gpu.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -394,21 +394,22 @@ GPU?</li>
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul><li>Preparing a GPU benchmark and using a problem larger than the GPU
-cache</li>
-<li>Calculating the observed work rate of a kernel from profiler</li>
+cache.</li>
+<li>Calculating the observed work rate of a kernel from profiler
+measurments.</li>
 </ul></div>
 </div>
 </div>
 </div>
 </div>
-<p>Even though we used performance rubrics accross other lessons, we’ll
-also use it in GPU level benchmarking to see how the code make a good
-use of hardware. With Nbody simulation, we’ll try to investigate how the
-implementation of code benefit from parallelisim of theGPU. To do that
-we’ll firstly investigate peak perforamnce of our system. We will use
-the same method as achieved performance divided by theoretical peak.
-Please note that in this episode we will assess a single GPU, using
-multiple GPUs is out of scope.</p>
+<p>We’ve used performance rubric in the previous episodes,and we will
+use it again here to see how well the code makes use of the hardware.
+Using the n-body simulation, we will investigate how well the
+implementation benefits from the parallelism of the GPU. To do that, we
+first look at the peak performance of our system, and then use the same
+method as before: achieved performance divided bytheretical peak. In
+this episode we assess a single GPU; using multiple GPUs is out of
+scope.</p>
 <div id="accordionInstructor1" class="accordion instructor-note accordion-flush">
 <div class="accordion-item">
 <button class="accordion-button instructor-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstructor1" aria-expanded="false" aria-controls="collapseInstructor1">
@@ -423,20 +424,19 @@ do not have install any software for this lesson.</p>
 </div>
 </div>
 <section><h2 class="section-heading" id="preparation">Preparation<a class="anchor" aria-label="anchor" href="#preparation"></a></h2>
-<hr class="half-width"><p>To prepare our data for GPU benchmark, we need to pay attention
-several things such as our data, artitecture we will be using and
-complier versions etc. We can check our benchmark with following steps
-on GPUs:</p>
-<ol style="list-style-type: decimal"><li>Every GPU generation has a compute capability where code desigin to
-build and run on it. We have to tell our code which system we will be
-using via comptue capability.</li>
-<li>To build our code we have to use most effective compiler. Choosing
-most recent compiler doe not mean you will get more performance. It is
-always worth to checking with latest compilers however.</li>
-<li>Last thing for benchmark preparation deciding our data to represent
-well on GPU. As with the core measurement, a problem that fits in cache
-gives unrealistically fast results. We have to check the memory of the
-benchmark on the GPU to confirm it is big enough.</li>
+<hr class="half-width"><p>To prepare a GPU benchmark, we need to pay attention several things,
+such as our data, architecture we will use and complier version. We can
+check our benchmark with following steps:</p>
+<ol style="list-style-type: decimal"><li>Every GPU generation has a compute capability, and code is built to
+run on specific compute capabilities. We tell the compiler which GPU we
+will be using through its compute capability.</li>
+<li>Build the code with the most effective compiler. The most recent
+compiler does not always give the best performance, but it is always
+worth checking with the latest one.</li>
+<li>Finally, choose data that represents a production run well on the
+GPU. As with core measurement, a problem that fits in the cache gives
+unrealistically fast results. Check how much GPU memory the benchmark
+uses, to confirm that it is big enough.</li>
 </ol><div id="challenge1" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -458,14 +458,14 @@ run it on an H200. What do you need to check and change first?</p>
 <div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p>You need to check the compute capability of H200. (<a href="https://developer.nvidia.com/cuda/gpus" class="external-link">NVIDIA compute
-capability</a>). For the H200 we need to add <code>-code=sm_90</code> to
-our makefile.</p>
+capability</a>). The H200 has compute capability 9.0, so we add
+<code>-code=sm_90</code> to our makefile.</p>
 </div>
 </div>
 </div>
 </div>
 </section><section><h2 class="section-heading" id="data-collection">Data Collection<a class="anchor" aria-label="anchor" href="#data-collection"></a></h2>
-<hr class="half-width"><p>To get the observed rate in FLOPS/s we need the number of floating
+<hr class="half-width"><p>To get the observed rate in FLOP/s we need the number of floating
 point operations the kernel executed, and its runtime.</p>
 <p>On Nvidia GPUs, Nsight Compute (<code>ncu</code>) can count the
 operations:</p>
@@ -484,8 +484,8 @@ operations:</p>
 <div class="callout-inner">
 <div class="callout-content">
 <p>GPU vendors provides its own profiling tools, with similar but
-different counters. You have to decide which metric you want to see out
-of profiling your code, and if it is available on the system.</p>
+different counters. Decide which metric you want from profiling your
+code, and check that it is available on your system.</p>
 </div>
 </div>
 </div>
@@ -507,8 +507,9 @@ a system setting needs to be configured by system admins.</p>
 <hr class="half-width"><p>The GPU peak performance ratio is:</p>
 <p><span class="math inline">\(C_{GPU} =
 \dfrac{R_{observed}}{R_{theoretical}}\)</span></p>
-<p>Theoretical peak performance can calculate based on operations per
-second as same idea as on rubrics benchmark classification.</p>
+<p>Theoretical peak performance can be calculated based from the number
+of operations per second the hardware can execute, following the same
+idea as the rubric classification in earlier episodes.</p>
 <table class="table"><thead><tr><th><span class="math inline">\(C_{GPU}\)</span></th>
 <th>Classification</th>
 <th>Meaning</th>
@@ -529,7 +530,7 @@ second as same idea as on rubrics benchmark classification.</p>
 <div class="callout-inner">
 <h3 class="callout-title">Challenge</h3>
 <div class="callout-content">
-<p>#fixme kernel measurements</p>
+<!-- fixme kernel measurements -->
 <table class="table"><thead><tr><th>Instruction</th>
 <th>Count</th>
 </tr></thead><tbody><tr><td><code>dfma</code></td>
@@ -580,7 +581,7 @@ access is a host setting. Can prepare a pre-collected
 <h2 class="callout-header">Key Points</h2>
 <div class="callout-inner">
 <div class="callout-content">
-<ul><li>GPU benchmark needs a build for the right architecture with a
+<ul><li>A GPU benchmark needs a build for the right architecture, a
 compatiable compiler, and a problem size larger than the GPU cache.</li>
 </ul></div>
 </div>
@@ -627,7 +628,7 @@ any links that you are not going to use.
         <p>Materials licensed under <a href="LICENSE.html">CC-BY 4.0</a> by the authors</p>
 
         <p>Template licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="external-link">CC-BY 4.0</a> by <a href="https://carpentries.org/" class="external-link">The Carpentries</a></p>
-        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.2)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
+        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.3)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
 		</div>
 		</footer></div> <!-- / div.container -->
 	<div id="to-top">
@@ -649,8 +650,8 @@ any links that you are not going to use.
   "url": "https://gokmenkilic.github.io/temp-task020/instructor/06-gpu.html",
   "identifier": "https://gokmenkilic.github.io/temp-task020/instructor/06-gpu.html",
   "dateCreated": "2026-08-10",
-  "dateModified": "2026-11-11",
-  "datePublished": "2026-12-08"
+  "dateModified": "2026-12-11",
+  "datePublished": "2026-12-11"
 }
 
   </script><script>

@@ -780,7 +780,7 @@ problem size.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p><strong>1.</strong> No, it’s missing two things the checklist asks
 for.</p>
@@ -1094,7 +1094,7 @@ code.</li>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <table class="table">
 <thead><tr>
@@ -1244,7 +1244,7 @@ even though all threads look busy.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p><strong>Code A: tasks are too small.</strong> Concurrency is high,
 but creating and cleaning up each task costs more than the work inside
@@ -1459,7 +1459,7 @@ any links that you are not going to use.
  -->
 </section></section><section id="aio-05-inter-node"><p>Content from <a href="05-inter-node.html">Inter node level benchmarking</a></p>
 <hr>
-<p>Last updated on 2026-10-21 |
+<p>Last updated on 2026-12-11 |
 
         <a href="https://github.com/gokmenkilic/temp-task020/edit/main/episodes/05-inter-node.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -1474,7 +1474,7 @@ any links that you are not going to use.
 <h3 class="card-title">Questions</h3>
 <ul>
 <li>How to make good use of multiple nodes?</li>
-<li>How we interpret efficency while increasing size of problem?</li>
+<li>How we interpret efficency as the problem size increases?</li>
 </ul>
 </div>
 </div>
@@ -1484,24 +1484,25 @@ any links that you are not going to use.
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul>
-<li>Explain why weak scaling is using to assess performance across
-multiple nodes rather than strong scaling</li>
-<li>Calibrate efficiency for changing problem sizes using the
-algorithm’s complexity</li>
+<li>Explain why weak scaling, rather than stron scaling, is using to
+assess performance across multiple nodes.</li>
+<li>Calibrate efficiency for different problem sizes using the
+algorithm’s complexity.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
 </div>
-<p>When we want to scale up our code across to multiple nodes, there are
-certain things we have to be extra careful. To prioritise, weak and
-strong scaling are key metrics to have an idea about how our code
-perform with multiple nodes. In this lesson, we will use nbody
-simulation to get better understanding of weak and strong scaling aling
-with relavant performance metrics. To remind our 80% - 60% rule to say
-if insufficent or if we increase the problem size it get back to a level
-of 100% - %80 efficiency.</p>
+<p>When we scale our code up across to multiple nodes, there are some
+things we need to be especially careful about. Weak and strong scaling
+are the key measures of how well our code performs on multiple nodes. In
+this episode, we use the n-body simulation to understand weak and strong
+scaling better,together with the relevant performance metrics. Recall
+the rubric form the core level episode: efficiency drops that low, we
+increase the problem size and check whether efficiency drops that low,
+we increase the problem size and check efficiency comes back up to
+80-100%.</p>
 <div id="callout1" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
@@ -1509,9 +1510,9 @@ of 100% - %80 efficiency.</p>
 <span class="callout-header">Callout</span>
 <div class="callout-inner">
 <div class="callout-content">
-<p>Running MPI ranks on a single node, with physically shared memory,
-belongs to the intra-node assessment from the previous episode. Only
-runs over several physically separate nodes count as inter-node.</p>
+<p>Running MPI ranks on a single node, where memory is physically shared
+belongs to the intra-node assessment fromthe previous episode. Only runs
+across several physically separate nodes as inter-node.</p>
 </div>
 </div>
 </div>
@@ -1523,7 +1524,7 @@ runs over several physically separate nodes count as inter-node.</p>
 <div class="callout-inner">
 <h3 class="callout-title">Challenge</h3>
 <div class="callout-content">
-<p>#fixme: add running nbody on multiple nodes example</p>
+<!-- fixme: add running nbody on multiple nodes example -->
 </div>
 </div>
 </div>
@@ -1532,10 +1533,9 @@ runs over several physically separate nodes count as inter-node.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
-<p>#fixme: probably some profiling with vtune can go here - not sure how
-it can squeeze plots, maybe sort of utulization or hotspot?</p>
+<!-- fixme: probably some profiling with vtune can go here - not sure how it can squeeze plots, maybe sort of utulization or hotspot? -->
 </div>
 </div>
 </div>
@@ -1543,21 +1543,23 @@ it can squeeze plots, maybe sort of utulization or hotspot?</p>
 <section><h2 class="section-heading" id="workflow">Workflow<a class="anchor" aria-label="anchor" href="#workflow"></a>
 </h2>
 <hr class="half-width">
-<p>Determine Nbody simulation with following metrics:</p>
+<p>To benchmark the n-body simulation across nodes,follow these
+steps:</p>
 <ol style="list-style-type: decimal">
 <li>Pick a problem size <span class="math inline">\(n_1\)</span> for
 single node.</li>
 <li>Measure the time <span class="math inline">\(t(1)\)</span>.</li>
-<li>Increase the number of nodes and measure the timings.</li>
-<li>Compute <span class="math inline">\(E_{inter}\)</span> , using the
+<li>Increase the number of nodes, increasing the problem size with them
+and measure the timings.</li>
+<li>Compute <span class="math inline">\(E_{inter}\)</span> using the
 calibrated formula.</li>
 <li>If <span class="math inline">\(E_{inter} \le 60\%\)</span>, increase
 the problem size and continue from there with the larger setup.</li>
 </ol>
-<p>How much can we increase the problem size? It would be as large as
-the nodes can handle, while keeping each node’s local memory footprint
-close to what it was for <span class="math inline">\(n_1\)</span> on a
-single node.</p>
+<p>How much should we increase the problem size? As much as the nodes
+can handle, while keeping each node’s local memory footprint close to
+what it was for <span class="math inline">\(n_1\)</span> on a single
+node.</p>
 <p>An illustrative run with <span class="math inline">\(n_1 =
 100{,}000\)</span> and <span class="math inline">\(t(1) = 200\)</span>
 s:</p>
@@ -1609,9 +1611,9 @@ s:</p>
 </tr>
 </tbody>
 </table>
-<p>At 16 nodes efficiency falls under 60%, so the problem is enlarged.
-The bigger problem brings efficiency back above 80%, which is the good
-behaviour as we mentioned at introdcution of this lesson.</p>
+<p>At 16 nodes efficiency falls below 60%, so we enlarge the problem.
+The larger problem brings efficiency back above 80%, which is the good
+behaviour described at the start of this episode.</p>
 <div id="callout2" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
@@ -1619,44 +1621,45 @@ behaviour as we mentioned at introdcution of this lesson.</p>
 <span class="callout-header">Callout</span>
 <div class="callout-inner">
 <div class="callout-content">
-<p>Amdahl’s Law, from Episode 1, fixes the problem size. Gustafson’s Law
-lets the problem grow with the machine. With <span class="math inline">\(s\)</span> the serial fraction of the runtime on
+<p>Amdahl’s Law, from Episode 1, keeps the problem size fixed.
+Gustafson’s Law lets the problem grow with the machine. With <span class="math inline">\(s\)</span> the serial fraction of the runtime on
 the parallel system, the scaled speedup is:</p>
 <p><span class="math inline">\(S(p) = p - s\,(p - 1)\)</span></p>
 <p>With <span class="math inline">\(s = 0.02\)</span> on 16 nodes, <span class="math inline">\(S = 15.7\)</span>, an efficiency of about 98%. A
-growing problem hides a small serial part, which is why the N-body code
-can scale well when its problem is enlarged with the node count. The
-method in this episode does not use Gustafson’s formula directly. It
-measures efficiency with the workflow and calibration above.</p>
+growing problem hides a small serial part, which is why the n-body code
+can scale well when its problem size grows with the number of nodes. The
+method in this episode does not use Gustafson’s formula directly;
+instead, it measures efficiency with the workflow above and calibration
+below.</p>
 </div>
 </div>
 </div>
 </section><section><h2 class="section-heading" id="preperation">Preperation<a class="anchor" aria-label="anchor" href="#preperation"></a>
 </h2>
 <hr class="half-width">
-<p>Before running a multinode benchmark case, it will identify
-algoritmic complexity of problem, so that we’ll increase the complexity
-to calibrate number of nodes we’ll be using. Let’s say an algorithm’s
-cost grows as <span class="math inline">\(O(n^g)\)</span> with problem
-size <span class="math inline">\(n\)</span>. For <span class="math inline">\(g = 1\)</span>, doubling <span class="math inline">\(n\)</span> doubles the runtime. For <span class="math inline">\(g = 2\)</span>, it quadruples it. The efficiency
+<p>Before running a multi-node benchmark case, identify algoritmic
+complexity of problem, so that you know how to calibrate the problem
+size for the number of nodes you will use. Suppose an algorithm’s cost
+grows as <span class="math inline">\(0(n^g)\)</span> with problem size
+<span class="math inline">\(n\)</span>. For <span class="math inline">\(g = 1\)</span>, doubling <span class="math inline">\(n\)</span> doubles the runtime. For <span class="math inline">\(g = 2\)</span>, it quadruples it. The efficiency
 becomes:</p>
 <p><span class="math inline">\(E_{inter}(p) =
 \dfrac{t(1)/n_1^{\,g}}{\left(t(p)/n_{inter}^{\,g}\right)\cdot
 p}\)</span></p>
 <p>Here <span class="math inline">\(n_1\)</span> is the problem size on
-a single node, <span class="math inline">\(n_{inter}\)</span> the size
-on <span class="math inline">\(p\)</span> nodes, and the timings are
-raw.</p>
+a single node, <span class="math inline">\(n_{inter}\)</span> is the
+size on <span class="math inline">\(p\)</span> nodes, and <span class="math inline">\(t(1)\)</span> and <span class="math inline">\(t(p)\)</span> are the measured run times, before
+any calibration.</p>
 </section><section><h2 class="section-heading" id="evaluation">Evaluation<a class="anchor" aria-label="anchor" href="#evaluation"></a>
 </h2>
 <hr class="half-width">
-<p>After increasing node counts and measuring the timings, we should
-collect every node count where we had to increase the problem size. For
-each one,we’ll take the efficiency of the larger setup and let <span class="math inline">\(C_{inter}\)</span> be the number of such jumps,
-<span class="math inline">\(C^{80\%}_{inter}\)</span> the number that
-reach 80% or more, and <span class="math inline">\(C^{60\%}_{inter}\)</span> the number that land
-between 60% and 80%. Rest of evaluation will be as same as our benchmark
-rubrics idea at <a href="03-core.html">core level benchmarking</a>.</p>
+<p>After increasing node counts and measuring the timings, collect every
+node count at which you had to increase the problem size. For each one,
+take the efficiency of the larger setup. Let <span class="math inline">\(C_{inter}\)</span> be the number of such
+increases, <span class="math inline">\(C^{80\%}_{inter}\)</span> the
+number that reach 80% or more, and <span class="math inline">\(C^{60\%}_{inter}\)</span> the number that land
+between 60% and 80%. The rest of evaluation will be as same rubric as in
+<a href="03-core.html">Core Level Benchmarking</a>.</p>
 <div id="callout3" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
@@ -1666,8 +1669,8 @@ rubrics idea at <a href="03-core.html">core level benchmarking</a>.</p>
 <div class="callout-content">
 <p>Performance metrics describe observed behaviour. They carry no
 weighting against the other rubrics (core, intra-node, GPU, I/O), so
-deciding which way around to tackle first needs input from the people
-who know the code and its science.</p>
+deciding which area to tackle first needs input from the people who know
+the code and its science.</p>
 </div>
 </div>
 </div>
@@ -1680,14 +1683,13 @@ who know the code and its science.</p>
 <div class="callout-content">
 <ul>
 <li>Weak scaling across nodes starts from one reasonably large problem
-size</li>
+size on a single node.</li>
 <li>Efficiency across different problem sizes must be calibrated with
-the algorithm’s complexity</li>
-<li>A code scales well across nodes if each problem-size increase brings
-efficiency back above 80%</li>
-<li>#fixme (if we can add a callout or challenge how does that work for
-hybrid codes if there is an avalible example for it)</li>
+the algorithm’s complexity.</li>
+<li>A code scales well across nodes if each increase in problem size
+brings efficiency back above 80%.</li>
 </ul>
+<!-- fixme (if we can add a callout or challenge how does that work for hybrid codes if there is an avalible example for it) -->
 </div>
 </div>
 </div>
@@ -1697,7 +1699,7 @@ any links that you are not going to use.
  -->
 </section></section><section id="aio-06-gpu"><p>Content from <a href="06-gpu.html">GPU level benchmarking</a></p>
 <hr>
-<p>Last updated on 2026-11-11 |
+<p>Last updated on 2026-12-11 |
 
         <a href="https://github.com/gokmenkilic/temp-task020/edit/main/episodes/06-gpu.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -1724,40 +1726,40 @@ GPU?</li>
 <h3 class="card-title">Objectives</h3>
 <ul>
 <li>Preparing a GPU benchmark and using a problem larger than the GPU
-cache</li>
-<li>Calculating the observed work rate of a kernel from profiler</li>
+cache.</li>
+<li>Calculating the observed work rate of a kernel from profiler
+measurments.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
 </div>
-<p>Even though we used performance rubrics accross other lessons, we’ll
-also use it in GPU level benchmarking to see how the code make a good
-use of hardware. With Nbody simulation, we’ll try to investigate how the
-implementation of code benefit from parallelisim of theGPU. To do that
-we’ll firstly investigate peak perforamnce of our system. We will use
-the same method as achieved performance divided by theoretical peak.
-Please note that in this episode we will assess a single GPU, using
-multiple GPUs is out of scope.</p>
+<p>We’ve used performance rubric in the previous episodes,and we will
+use it again here to see how well the code makes use of the hardware.
+Using the n-body simulation, we will investigate how well the
+implementation benefits from the parallelism of the GPU. To do that, we
+first look at the peak performance of our system, and then use the same
+method as before: achieved performance divided bytheretical peak. In
+this episode we assess a single GPU; using multiple GPUs is out of
+scope.</p>
 <section><h2 class="section-heading" id="preparation">Preparation<a class="anchor" aria-label="anchor" href="#preparation"></a>
 </h2>
 <hr class="half-width">
-<p>To prepare our data for GPU benchmark, we need to pay attention
-several things such as our data, artitecture we will be using and
-complier versions etc. We can check our benchmark with following steps
-on GPUs:</p>
+<p>To prepare a GPU benchmark, we need to pay attention several things,
+such as our data, architecture we will use and complier version. We can
+check our benchmark with following steps:</p>
 <ol style="list-style-type: decimal">
-<li>Every GPU generation has a compute capability where code desigin to
-build and run on it. We have to tell our code which system we will be
-using via comptue capability.</li>
-<li>To build our code we have to use most effective compiler. Choosing
-most recent compiler doe not mean you will get more performance. It is
-always worth to checking with latest compilers however.</li>
-<li>Last thing for benchmark preparation deciding our data to represent
-well on GPU. As with the core measurement, a problem that fits in cache
-gives unrealistically fast results. We have to check the memory of the
-benchmark on the GPU to confirm it is big enough.</li>
+<li>Every GPU generation has a compute capability, and code is built to
+run on specific compute capabilities. We tell the compiler which GPU we
+will be using through its compute capability.</li>
+<li>Build the code with the most effective compiler. The most recent
+compiler does not always give the best performance, but it is always
+worth checking with the latest one.</li>
+<li>Finally, choose data that represents a production run well on the
+GPU. As with core measurement, a problem that fits in the cache gives
+unrealistically fast results. Check how much GPU memory the benchmark
+uses, to confirm that it is big enough.</li>
 </ol>
 <div id="challenge1" class="callout challenge">
 <div class="callout-square">
@@ -1780,8 +1782,8 @@ run it on an H200. What do you need to check and change first?</p>
 <div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p>You need to check the compute capability of H200. (<a href="https://developer.nvidia.com/cuda/gpus" class="external-link">NVIDIA compute
-capability</a>). For the H200 we need to add <code>-code=sm_90</code> to
-our makefile.</p>
+capability</a>). The H200 has compute capability 9.0, so we add
+<code>-code=sm_90</code> to our makefile.</p>
 </div>
 </div>
 </div>
@@ -1789,7 +1791,7 @@ our makefile.</p>
 </section><section><h2 class="section-heading" id="data-collection">Data Collection<a class="anchor" aria-label="anchor" href="#data-collection"></a>
 </h2>
 <hr class="half-width">
-<p>To get the observed rate in FLOPS/s we need the number of floating
+<p>To get the observed rate in FLOP/s we need the number of floating
 point operations the kernel executed, and its runtime.</p>
 <p>On Nvidia GPUs, Nsight Compute (<code>ncu</code>) can count the
 operations:</p>
@@ -1808,8 +1810,8 @@ operations:</p>
 <div class="callout-inner">
 <div class="callout-content">
 <p>GPU vendors provides its own profiling tools, with similar but
-different counters. You have to decide which metric you want to see out
-of profiling your code, and if it is available on the system.</p>
+different counters. Decide which metric you want from profiling your
+code, and check that it is available on your system.</p>
 </div>
 </div>
 </div>
@@ -1833,8 +1835,9 @@ a system setting needs to be configured by system admins.</p>
 <p>The GPU peak performance ratio is:</p>
 <p><span class="math inline">\(C_{GPU} =
 \dfrac{R_{observed}}{R_{theoretical}}\)</span></p>
-<p>Theoretical peak performance can calculate based on operations per
-second as same idea as on rubrics benchmark classification.</p>
+<p>Theoretical peak performance can be calculated based from the number
+of operations per second the hardware can execute, following the same
+idea as the rubric classification in earlier episodes.</p>
 <table class="table">
 <thead><tr>
 <th><span class="math inline">\(C_{GPU}\)</span></th>
@@ -1867,7 +1870,7 @@ second as same idea as on rubrics benchmark classification.</p>
 <div class="callout-inner">
 <h3 class="callout-title">Challenge</h3>
 <div class="callout-content">
-<p>#fixme kernel measurements</p>
+<!-- fixme kernel measurements -->
 <table class="table">
 <thead><tr>
 <th>Instruction</th>
@@ -1921,7 +1924,7 @@ second as same idea as on rubrics benchmark classification.</p>
 <div class="callout-inner">
 <div class="callout-content">
 <ul>
-<li>GPU benchmark needs a build for the right architecture with a
+<li>A GPU benchmark needs a build for the right architecture, a
 compatiable compiler, and a problem size larger than the GPU cache.</li>
 </ul>
 </div>
@@ -1933,7 +1936,7 @@ any links that you are not going to use.
  -->
 </section></section><section id="aio-07-io"><p>Content from <a href="07-io.html">Input Output benchmarking</a></p>
 <hr>
-<p>Last updated on 2026-11-20 |
+<p>Last updated on 2026-12-11 |
 
         <a href="https://github.com/gokmenkilic/temp-task020/edit/main/episodes/07-io.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -1959,24 +1962,24 @@ benchmarking?</li>
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul>
-<li>Identifying the time spent reading and writing data.</li>
-<li>Calculating an I/O performance ratio using the application’s total
-runtime.</li>
+<li>Identifying the time a code spents reading and writing data.</li>
+<li>Calculating an I/O performance ratio from the application’s total
+run time.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
 </div>
-<p>If you are using HPC for your code, probably worth to cheking I/O
-benchmarking. Because these type of codes usally read and write from
-disk and save several snaphots. In regards the data workflows it may
-appear fine, however in some case can significally affect on the total
-execution time. Code may utulize resoruces well while spending a lot
-time of its runtime I/O operations. Therefore, we will learn how to
-assess I/O performance in this section.</p>
-<p>We will use the same method as before with some examples to desctibe
-I/O benchmkaring and the necesseary metrics to interpret.</p>
+<p>If you run your code on an HPC system, it is worth benchmarking its
+I/O. Large scientific codes usally read their input from disk and write
+snaphots duruing a run. The data workflow may look fine, but in some
+cases I/O can significantly increase the total run time: a code may use
+its compute resoruces well and still spend much of its run time on I/O.
+In this episode, we will learn how to asses I/O performance.</p>
+<p>We will use the same method as in the previous episodes, with some
+examples, to describe I/O benchmarking and the metrics needed to
+interpret it.</p>
 <div id="callout1" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
@@ -1984,24 +1987,24 @@ I/O benchmkaring and the necesseary metrics to interpret.</p>
 <span class="callout-header">Callout</span>
 <div class="callout-inner">
 <div class="callout-content">
-<p>To evaluate I/O performance, a code is considered good performance if
-it spends less than 20% of its runtime on I/O.</p>
+<p>When evaluating I/O performance, a code is considered to perform well
+if it spends less than 20% of its run time on I/O.</p>
 </div>
 </div>
 </div>
 <section><h2 class="section-heading" id="preparation">Preparation<a class="anchor" aria-label="anchor" href="#preparation"></a>
 </h2>
 <hr class="half-width">
-<p>You can use a typical run of code which familar to you or your own
-code that in format used in test your developments runs. To be realistic
-for I/O benchmark preperation do not temp to cut I/O to improve the
-performance. If you want to prepare a case that isolated from heavy I/O
-routines, it could be useful for other rubrics, where you want to
-isolate compute performance or level of benchmkark you want to exclude.
-On I/O, there are not much tools to be used and it is relativelty
-focused on Darshan. Darshan a I/O tool, which records the I/O calls a
-code while it runs. In this way it can measure MPI-IO,HDF5, PNetCDF and
-POSIC calls on disk with minumum overhead.</p>
+<p>Use a typical run of code that familar to you, or your own code set
+up the way you run it for tests during development. For a realistic I/O
+benchmark, do not be tempted to cut down the I/O to improve performance.
+A case that avoids heacy I/O can still be useful for the other rubrics,
+where you want to measure compute performance on its own, or for levels
+of benchmarking where you want to exclude I/O. There are relatively few
+tools for measuring an application’s I/O, and the most widely used on
+HPC systems is Darshan. Darshan is an I/O characterisation tool that
+records the I/O calls a code makes whileit runs. It can measure
+MPI-IO,HDF5, PNetCDF and POSIX calls with low overhead.</p>
 <div id="callout2" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
@@ -2009,10 +2012,9 @@ POSIC calls on disk with minumum overhead.</p>
 <span class="callout-header">Callout</span>
 <div class="callout-inner">
 <div class="callout-content">
-<p>To be able to pick measurments from I/O calls, you make to use that
-you compile the code via appropriate compiler wrappers on the system you
-are using. Please check relavant modeuls and paths on your own
-documentation.</p>
+<p>To collect measurements of the I/O calls, make sure you compile the
+code with the appropriate compiler wrappers on the system you are using.
+Check the relavant modules and paths in your system’s documentation.</p>
 </div>
 </div>
 </div>
@@ -2051,8 +2053,8 @@ the I/O time.</p>
 </tr>
 </tbody>
 </table>
-<p>After this point, it is worth to check other five rubrics to have an
-idea about code behaviour.</p>
+<p>After this, it is worth checking the other four rubrics to get a
+complete picture of the code’s behaviour.</p>
 <div id="challenge1" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -2137,9 +2139,9 @@ and classify it.</p>
 <div class="callout-inner">
 <h3 class="callout-title">Challenge</h3>
 <div class="callout-content">
-<p>Sometimes you could get very high scores for $C_{I/O}. To interpret
-what is going wrong and even when you increase the problem size why it
-might help to improve performance?</p>
+<p>Sometimes a code gets a very high $C_{I/O} score. Why might that
+score be misleading,and why can increasing the problem size improve
+$C_{I/O} even though the I/O iitself has not become any faster?</p>
 </div>
 </div>
 </div>
@@ -2150,9 +2152,13 @@ might help to improve performance?</p>
 </button>
 <div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
-<p>Always it needs to be consider matching output frequency with
-production runs. For direct summation, the compute work grows like <span class="math inline">\(n^2\)</span> while the size of outputs like <span class="math inline">\(n\)</span>, so the share of time spent on I/O
-decreases as the problem grows.</p>
+<p>Always check that the output frequency matches that of production
+runs. For direct summation, the compute work grows like <span class="math inline">\(n^2\)</span> while the size of the output grows
+like <span class="math inline">\(n\)</span>, so the share of time spent
+on I/O decreases as the problem grows. A high score from a large or
+rarely wrting benchmark can therefore hide an I/O problem that appears
+at prodcution settings. This is why the problem size and output
+frequecny should always be reported together with <span class="math inline">\(C_{I/O}\)</span>.</p>
 </div>
 </div>
 </div>
@@ -2165,9 +2171,8 @@ decreases as the problem grows.</p>
 <div class="callout-inner">
 <div class="callout-content">
 <ul>
-<li>I/O assessment needs a benchmark with a typical I/O load</li>
-<li>Report the problem size and output frequency together with <span class="math inline">\(C_{I/O}\)</span>
-</li>
+<li>I/O assessment needs a benchmark with a typical I/O load.</li>
+<li>Report the problem size and output frequency together with <span class="math inline">\(C_{I/O}\)</span>.</li>
 </ul>
 </div>
 </div>
@@ -2256,7 +2261,7 @@ reinforce the objectives.</li>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Output </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <div class="codewrapper">
 <h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -2285,7 +2290,7 @@ challenge blocks?</h3>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <p>You can add a line with at least three colons and a
 <code>solution</code> tag.</p>
@@ -2374,7 +2379,7 @@ any links that you are not going to use.
         <p>Materials licensed under <a href="LICENSE.html">CC-BY 4.0</a> by the authors</p>
 
         <p>Template licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="external-link">CC-BY 4.0</a> by <a href="https://carpentries.org/" class="external-link">The Carpentries</a></p>
-        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.2)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
+        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.3)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
 		</div>
 		</footer>
 </div> <!-- / div.container -->
@@ -2397,8 +2402,8 @@ any links that you are not going to use.
   "url": "https://gokmenkilic.github.io/temp-task020/aio.html",
   "identifier": "https://gokmenkilic.github.io/temp-task020/aio.html",
   "dateCreated": "2026-08-10",
-  "dateModified": "2026-12-08",
-  "datePublished": "2026-12-08"
+  "dateModified": "2026-12-11",
+  "datePublished": "2026-12-11"
 }
 
   </script><script>

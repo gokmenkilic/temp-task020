@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="../instructor/aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 91%" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">91%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 84%" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">84%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -361,13 +361,13 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Input Output benchmarking</h1>
-        <p>Last updated on 2026-11-20 |
+        <p>Last updated on 2026-12-11 |
 
         <a href="https://github.com/gokmenkilic/temp-task020/edit/main/episodes/07-io.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
 
 
-        <p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 12 minutes</p>
+        <p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 35 minutes</p>
 
         <div class="text-end">
           <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
@@ -392,23 +392,23 @@ benchmarking?</li>
 <div class="card-body">
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
-<ul><li>Identifying the time spent reading and writing data.</li>
-<li>Calculating an I/O performance ratio using the application’s total
-runtime.</li>
+<ul><li>Identifying the time a code spents reading and writing data.</li>
+<li>Calculating an I/O performance ratio from the application’s total
+run time.</li>
 </ul></div>
 </div>
 </div>
 </div>
 </div>
-<p>If you are using HPC for your code, probably worth to cheking I/O
-benchmarking. Because these type of codes usally read and write from
-disk and save several snaphots. In regards the data workflows it may
-appear fine, however in some case can significally affect on the total
-execution time. Code may utulize resoruces well while spending a lot
-time of its runtime I/O operations. Therefore, we will learn how to
-assess I/O performance in this section.</p>
-<p>We will use the same method as before with some examples to desctibe
-I/O benchmkaring and the necesseary metrics to interpret.</p>
+<p>If you run your code on an HPC system, it is worth benchmarking its
+I/O. Large scientific codes usally read their input from disk and write
+snaphots duruing a run. The data workflow may look fine, but in some
+cases I/O can significantly increase the total run time: a code may use
+its compute resoruces well and still spend much of its run time on I/O.
+In this episode, we will learn how to asses I/O performance.</p>
+<p>We will use the same method as in the previous episodes, with some
+examples, to describe I/O benchmarking and the metrics needed to
+interpret it.</p>
 <div id="accordionInstructor1" class="accordion instructor-note accordion-flush">
 <div class="accordion-item">
 <button class="accordion-button instructor-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstructor1" aria-expanded="false" aria-controls="collapseInstructor1">
@@ -422,6 +422,7 @@ Azimuth to show I/O metrics. PyDarshan could be an option.</p>
 </div>
 </div>
 </div>
+<!-- Review: n-body code can be run with --dump which will write 10 CSV snahphots during the loop.-->
 <div id="callout1" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
@@ -429,22 +430,22 @@ Azimuth to show I/O metrics. PyDarshan could be an option.</p>
 <span class="callout-header">Callout</span>
 <div class="callout-inner">
 <div class="callout-content">
-<p>To evaluate I/O performance, a code is considered good performance if
-it spends less than 20% of its runtime on I/O.</p>
+<p>When evaluating I/O performance, a code is considered to perform well
+if it spends less than 20% of its run time on I/O.</p>
 </div>
 </div>
 </div>
 <section><h2 class="section-heading" id="preparation">Preparation<a class="anchor" aria-label="anchor" href="#preparation"></a></h2>
-<hr class="half-width"><p>You can use a typical run of code which familar to you or your own
-code that in format used in test your developments runs. To be realistic
-for I/O benchmark preperation do not temp to cut I/O to improve the
-performance. If you want to prepare a case that isolated from heavy I/O
-routines, it could be useful for other rubrics, where you want to
-isolate compute performance or level of benchmkark you want to exclude.
-On I/O, there are not much tools to be used and it is relativelty
-focused on Darshan. Darshan a I/O tool, which records the I/O calls a
-code while it runs. In this way it can measure MPI-IO,HDF5, PNetCDF and
-POSIC calls on disk with minumum overhead.</p>
+<hr class="half-width"><p>Use a typical run of code that familar to you, or your own code set
+up the way you run it for tests during development. For a realistic I/O
+benchmark, do not be tempted to cut down the I/O to improve performance.
+A case that avoids heacy I/O can still be useful for the other rubrics,
+where you want to measure compute performance on its own, or for levels
+of benchmarking where you want to exclude I/O. There are relatively few
+tools for measuring an application’s I/O, and the most widely used on
+HPC systems is Darshan. Darshan is an I/O characterisation tool that
+records the I/O calls a code makes whileit runs. It can measure
+MPI-IO,HDF5, PNetCDF and POSIX calls with low overhead.</p>
 <div id="callout2" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
@@ -452,10 +453,9 @@ POSIC calls on disk with minumum overhead.</p>
 <span class="callout-header">Callout</span>
 <div class="callout-inner">
 <div class="callout-content">
-<p>To be able to pick measurments from I/O calls, you make to use that
-you compile the code via appropriate compiler wrappers on the system you
-are using. Please check relavant modeuls and paths on your own
-documentation.</p>
+<p>To collect measurements of the I/O calls, make sure you compile the
+code with the appropriate compiler wrappers on the system you are using.
+Check the relavant modules and paths in your system’s documentation.</p>
 </div>
 </div>
 </div>
@@ -475,8 +475,8 @@ the I/O time.</p>
 </tr><tr><td><span class="math inline">\(C_{I/O} &lt; 0.6\)</span></td>
 <td>Red</td>
 <td>I/O dominates the runtime</td>
-</tr></tbody></table><p>After this point, it is worth to check other five rubrics to have an
-idea about code behaviour.</p>
+</tr></tbody></table><p>After this, it is worth checking the other four rubrics to get a
+complete picture of the code’s behaviour.</p>
 <div id="challenge1" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -537,9 +537,9 @@ and classify it.</p>
 <div class="callout-inner">
 <h3 class="callout-title">Challenge</h3>
 <div class="callout-content">
-<p>Sometimes you could get very high scores for $C_{I/O}. To interpret
-what is going wrong and even when you increase the problem size why it
-might help to improve performance?</p>
+<p>Sometimes a code gets a very high $C_{I/O} score. Why might that
+score be misleading,and why can increasing the problem size improve
+$C_{I/O} even though the I/O iitself has not become any faster?</p>
 </div>
 </div>
 </div>
@@ -550,9 +550,13 @@ might help to improve performance?</p>
 </button>
 <div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
-<p>Always it needs to be consider matching output frequency with
-production runs. For direct summation, the compute work grows like <span class="math inline">\(n^2\)</span> while the size of outputs like <span class="math inline">\(n\)</span>, so the share of time spent on I/O
-decreases as the problem grows.</p>
+<p>Always check that the output frequency matches that of production
+runs. For direct summation, the compute work grows like <span class="math inline">\(n^2\)</span> while the size of the output grows
+like <span class="math inline">\(n\)</span>, so the share of time spent
+on I/O decreases as the problem grows. A high score from a large or
+rarely wrting benchmark can therefore hide an I/O problem that appears
+at prodcution settings. This is why the problem size and output
+frequecny should always be reported together with <span class="math inline">\(C_{I/O}\)</span>.</p>
 </div>
 </div>
 </div>
@@ -564,9 +568,8 @@ decreases as the problem grows.</p>
 <h2 class="callout-header">Key Points</h2>
 <div class="callout-inner">
 <div class="callout-content">
-<ul><li>I/O assessment needs a benchmark with a typical I/O load</li>
-<li>Report the problem size and output frequency together with <span class="math inline">\(C_{I/O}\)</span>
-</li>
+<ul><li>I/O assessment needs a benchmark with a typical I/O load.</li>
+<li>Report the problem size and output frequency together with <span class="math inline">\(C_{I/O}\)</span>.</li>
 </ul></div>
 </div>
 </div>
@@ -612,7 +615,7 @@ any links that you are not going to use.
         <p>Materials licensed under <a href="LICENSE.html">CC-BY 4.0</a> by the authors</p>
 
         <p>Template licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="external-link">CC-BY 4.0</a> by <a href="https://carpentries.org/" class="external-link">The Carpentries</a></p>
-        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.2)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
+        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.3)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
 		</div>
 		</footer></div> <!-- / div.container -->
 	<div id="to-top">
@@ -634,8 +637,8 @@ any links that you are not going to use.
   "url": "https://gokmenkilic.github.io/temp-task020/instructor/07-io.html",
   "identifier": "https://gokmenkilic.github.io/temp-task020/instructor/07-io.html",
   "dateCreated": "2026-08-10",
-  "dateModified": "2026-11-20",
-  "datePublished": "2026-12-08"
+  "dateModified": "2026-12-11",
+  "datePublished": "2026-12-11"
 }
 
   </script><script>

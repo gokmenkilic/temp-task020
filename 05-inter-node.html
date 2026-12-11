@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 51%" aria-valuenow="51" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">51%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 47%" aria-valuenow="47" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">47%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -362,7 +362,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Inter node level benchmarking</h1>
-        <p>Last updated on 2026-10-21 |
+        <p>Last updated on 2026-12-11 |
 
         <a href="https://github.com/gokmenkilic/temp-task020/edit/main/episodes/05-inter-node.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -382,7 +382,7 @@
 <div class="inner">
 <h3 class="card-title">Questions</h3>
 <ul><li>How to make good use of multiple nodes?</li>
-<li>How we interpret efficency while increasing size of problem?</li>
+<li>How we interpret efficency as the problem size increases?</li>
 </ul></div>
 </div>
 </div>
@@ -390,23 +390,25 @@
 <div class="card-body">
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
-<ul><li>Explain why weak scaling is using to assess performance across
-multiple nodes rather than strong scaling</li>
-<li>Calibrate efficiency for changing problem sizes using the
-algorithm’s complexity</li>
+<ul><li>Explain why weak scaling, rather than stron scaling, is using to
+assess performance across multiple nodes.</li>
+<li>Calibrate efficiency for different problem sizes using the
+algorithm’s complexity.</li>
 </ul></div>
 </div>
 </div>
 </div>
 </div>
-<p>When we want to scale up our code across to multiple nodes, there are
-certain things we have to be extra careful. To prioritise, weak and
-strong scaling are key metrics to have an idea about how our code
-perform with multiple nodes. In this lesson, we will use nbody
-simulation to get better understanding of weak and strong scaling aling
-with relavant performance metrics. To remind our 80% - 60% rule to say
-if insufficent or if we increase the problem size it get back to a level
-of 100% - %80 efficiency.</p>
+<p>When we scale our code up across to multiple nodes, there are some
+things we need to be especially careful about. Weak and strong scaling
+are the key measures of how well our code performs on multiple nodes. In
+this episode, we use the n-body simulation to understand weak and strong
+scaling better,together with the relevant performance metrics. Recall
+the rubric form the core level episode: efficiency drops that low, we
+increase the problem size and check whether efficiency drops that low,
+we increase the problem size and check efficiency comes back up to
+80-100%.</p>
+<!-- nbdoy code is serial, here can use multinode version or finding another code?-->
 
 <div id="callout1" class="callout">
 <div class="callout-square">
@@ -415,12 +417,13 @@ of 100% - %80 efficiency.</p>
 <span class="callout-header">Callout</span>
 <div class="callout-inner">
 <div class="callout-content">
-<p>Running MPI ranks on a single node, with physically shared memory,
-belongs to the intra-node assessment from the previous episode. Only
-runs over several physically separate nodes count as inter-node.</p>
+<p>Running MPI ranks on a single node, where memory is physically shared
+belongs to the intra-node assessment fromthe previous episode. Only runs
+across several physically separate nodes as inter-node.</p>
 </div>
 </div>
 </div>
+<!-- If we run mpirun in a pod it is still intra node. It owrth to look at using multicontainers how works here.-->
 <div id="challenge1" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -429,7 +432,7 @@ runs over several physically separate nodes count as inter-node.</p>
 <div class="callout-inner">
 <h3 class="callout-title">Challenge</h3>
 <div class="callout-content">
-<p>#fixme: add running nbody on multiple nodes example</p>
+<!-- fixme: add running nbody on multiple nodes example -->
 </div>
 </div>
 </div>
@@ -438,28 +441,29 @@ runs over several physically separate nodes count as inter-node.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
-<p>#fixme: probably some profiling with vtune can go here - not sure how
-it can squeeze plots, maybe sort of utulization or hotspot?</p>
+<!-- fixme: probably some profiling with vtune can go here - not sure how it can squeeze plots, maybe sort of utulization or hotspot? -->
 </div>
 </div>
 </div>
 </div>
 <section><h2 class="section-heading" id="workflow">Workflow<a class="anchor" aria-label="anchor" href="#workflow"></a></h2>
-<hr class="half-width"><p>Determine Nbody simulation with following metrics:</p>
+<hr class="half-width"><p>To benchmark the n-body simulation across nodes,follow these
+steps:</p>
 <ol style="list-style-type: decimal"><li>Pick a problem size <span class="math inline">\(n_1\)</span> for
 single node.</li>
 <li>Measure the time <span class="math inline">\(t(1)\)</span>.</li>
-<li>Increase the number of nodes and measure the timings.</li>
-<li>Compute <span class="math inline">\(E_{inter}\)</span> , using the
+<li>Increase the number of nodes, increasing the problem size with them
+and measure the timings.</li>
+<li>Compute <span class="math inline">\(E_{inter}\)</span> using the
 calibrated formula.</li>
 <li>If <span class="math inline">\(E_{inter} \le 60\%\)</span>, increase
 the problem size and continue from there with the larger setup.</li>
-</ol><p>How much can we increase the problem size? It would be as large as
-the nodes can handle, while keeping each node’s local memory footprint
-close to what it was for <span class="math inline">\(n_1\)</span> on a
-single node.</p>
+</ol><p>How much should we increase the problem size? As much as the nodes
+can handle, while keeping each node’s local memory footprint close to
+what it was for <span class="math inline">\(n_1\)</span> on a single
+node.</p>
 <p>An illustrative run with <span class="math inline">\(n_1 =
 100{,}000\)</span> and <span class="math inline">\(t(1) = 200\)</span>
 s:</p>
@@ -493,9 +497,9 @@ s:</p>
 <td>600,000</td>
 <td>520</td>
 <td>0.87</td>
-</tr></tbody></table><p>At 16 nodes efficiency falls under 60%, so the problem is enlarged.
-The bigger problem brings efficiency back above 80%, which is the good
-behaviour as we mentioned at introdcution of this lesson.</p>
+</tr></tbody></table><p>At 16 nodes efficiency falls below 60%, so we enlarge the problem.
+The larger problem brings efficiency back above 80%, which is the good
+behaviour described at the start of this episode.</p>
 <div id="callout2" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
@@ -503,40 +507,41 @@ behaviour as we mentioned at introdcution of this lesson.</p>
 <span class="callout-header">Callout</span>
 <div class="callout-inner">
 <div class="callout-content">
-<p>Amdahl’s Law, from Episode 1, fixes the problem size. Gustafson’s Law
-lets the problem grow with the machine. With <span class="math inline">\(s\)</span> the serial fraction of the runtime on
+<p>Amdahl’s Law, from Episode 1, keeps the problem size fixed.
+Gustafson’s Law lets the problem grow with the machine. With <span class="math inline">\(s\)</span> the serial fraction of the runtime on
 the parallel system, the scaled speedup is:</p>
 <p><span class="math inline">\(S(p) = p - s\,(p - 1)\)</span></p>
 <p>With <span class="math inline">\(s = 0.02\)</span> on 16 nodes, <span class="math inline">\(S = 15.7\)</span>, an efficiency of about 98%. A
-growing problem hides a small serial part, which is why the N-body code
-can scale well when its problem is enlarged with the node count. The
-method in this episode does not use Gustafson’s formula directly. It
-measures efficiency with the workflow and calibration above.</p>
+growing problem hides a small serial part, which is why the n-body code
+can scale well when its problem size grows with the number of nodes. The
+method in this episode does not use Gustafson’s formula directly;
+instead, it measures efficiency with the workflow above and calibration
+below.</p>
 </div>
 </div>
 </div>
 </section><section><h2 class="section-heading" id="preperation">Preperation<a class="anchor" aria-label="anchor" href="#preperation"></a></h2>
-<hr class="half-width"><p>Before running a multinode benchmark case, it will identify
-algoritmic complexity of problem, so that we’ll increase the complexity
-to calibrate number of nodes we’ll be using. Let’s say an algorithm’s
-cost grows as <span class="math inline">\(O(n^g)\)</span> with problem
-size <span class="math inline">\(n\)</span>. For <span class="math inline">\(g = 1\)</span>, doubling <span class="math inline">\(n\)</span> doubles the runtime. For <span class="math inline">\(g = 2\)</span>, it quadruples it. The efficiency
+<hr class="half-width"><p>Before running a multi-node benchmark case, identify algoritmic
+complexity of problem, so that you know how to calibrate the problem
+size for the number of nodes you will use. Suppose an algorithm’s cost
+grows as <span class="math inline">\(0(n^g)\)</span> with problem size
+<span class="math inline">\(n\)</span>. For <span class="math inline">\(g = 1\)</span>, doubling <span class="math inline">\(n\)</span> doubles the runtime. For <span class="math inline">\(g = 2\)</span>, it quadruples it. The efficiency
 becomes:</p>
 <p><span class="math inline">\(E_{inter}(p) =
 \dfrac{t(1)/n_1^{\,g}}{\left(t(p)/n_{inter}^{\,g}\right)\cdot
 p}\)</span></p>
 <p>Here <span class="math inline">\(n_1\)</span> is the problem size on
-a single node, <span class="math inline">\(n_{inter}\)</span> the size
-on <span class="math inline">\(p\)</span> nodes, and the timings are
-raw.</p>
+a single node, <span class="math inline">\(n_{inter}\)</span> is the
+size on <span class="math inline">\(p\)</span> nodes, and <span class="math inline">\(t(1)\)</span> and <span class="math inline">\(t(p)\)</span> are the measured run times, before
+any calibration.</p>
 </section><section><h2 class="section-heading" id="evaluation">Evaluation<a class="anchor" aria-label="anchor" href="#evaluation"></a></h2>
-<hr class="half-width"><p>After increasing node counts and measuring the timings, we should
-collect every node count where we had to increase the problem size. For
-each one,we’ll take the efficiency of the larger setup and let <span class="math inline">\(C_{inter}\)</span> be the number of such jumps,
-<span class="math inline">\(C^{80\%}_{inter}\)</span> the number that
-reach 80% or more, and <span class="math inline">\(C^{60\%}_{inter}\)</span> the number that land
-between 60% and 80%. Rest of evaluation will be as same as our benchmark
-rubrics idea at <a href="03-core.html">core level benchmarking</a>.</p>
+<hr class="half-width"><p>After increasing node counts and measuring the timings, collect every
+node count at which you had to increase the problem size. For each one,
+take the efficiency of the larger setup. Let <span class="math inline">\(C_{inter}\)</span> be the number of such
+increases, <span class="math inline">\(C^{80\%}_{inter}\)</span> the
+number that reach 80% or more, and <span class="math inline">\(C^{60\%}_{inter}\)</span> the number that land
+between 60% and 80%. The rest of evaluation will be as same rubric as in
+<a href="03-core.html">Core Level Benchmarking</a>.</p>
 <div id="callout3" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
@@ -546,8 +551,8 @@ rubrics idea at <a href="03-core.html">core level benchmarking</a>.</p>
 <div class="callout-content">
 <p>Performance metrics describe observed behaviour. They carry no
 weighting against the other rubrics (core, intra-node, GPU, I/O), so
-deciding which way around to tackle first needs input from the people
-who know the code and its science.</p>
+deciding which area to tackle first needs input from the people who know
+the code and its science.</p>
 </div>
 </div>
 </div>
@@ -559,14 +564,12 @@ who know the code and its science.</p>
 <div class="callout-inner">
 <div class="callout-content">
 <ul><li>Weak scaling across nodes starts from one reasonably large problem
-size</li>
+size on a single node.</li>
 <li>Efficiency across different problem sizes must be calibrated with
-the algorithm’s complexity</li>
-<li>A code scales well across nodes if each problem-size increase brings
-efficiency back above 80%</li>
-<li>#fixme (if we can add a callout or challenge how does that work for
-hybrid codes if there is an avalible example for it)</li>
-</ul></div>
+the algorithm’s complexity.</li>
+<li>A code scales well across nodes if each increase in problem size
+brings efficiency back above 80%.</li>
+</ul><!-- fixme (if we can add a callout or challenge how does that work for hybrid codes if there is an avalible example for it) --></div>
 </div>
 </div>
 <!--
@@ -611,7 +614,7 @@ any links that you are not going to use.
         <p>Materials licensed under <a href="LICENSE.html">CC-BY 4.0</a> by the authors</p>
 
         <p>Template licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="external-link">CC-BY 4.0</a> by <a href="https://carpentries.org/" class="external-link">The Carpentries</a></p>
-        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.2)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
+        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.3)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
 		</div>
 		</footer></div> <!-- / div.container -->
 	<div id="to-top">
@@ -633,8 +636,8 @@ any links that you are not going to use.
   "url": "https://gokmenkilic.github.io/temp-task020/05-inter-node.html",
   "identifier": "https://gokmenkilic.github.io/temp-task020/05-inter-node.html",
   "dateCreated": "2026-08-10",
-  "dateModified": "2026-10-21",
-  "datePublished": "2026-12-08"
+  "dateModified": "2026-12-11",
+  "datePublished": "2026-12-11"
 }
 
   </script><script>

@@ -120,7 +120,7 @@ code and its science.
 - Efficiency across different problem sizes must be calibrated with the algorithm's complexity.
 - A code scales well across nodes if each increase in problem size brings efficiency back above 80%.
 
-<!--- fixme (if we can add a callout or challenge how does that work for hybrid codes if there is an avalible example for it)
+<!-- fixme (if we can add a callout or challenge how does that work for hybrid codes if there is an avalible example for it) -->
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 

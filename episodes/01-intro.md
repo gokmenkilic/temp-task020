@@ -67,6 +67,8 @@ measurement to decide what to do next.
 
 As we go through the lesson, we will build a glossary covering the theory of performance analysis and optimisation. Please open [Glossary](reference.html#glossary) in a new tab and refer back it as you work through lesson.
 
+::::::::::::::::::::::::::::::::::::::::::::::
+
 ## Assessment, analysis and engineering
 
 Performance work usually happens in three stages:
@@ -107,9 +109,6 @@ the doctor ordering follow-up tests once a vital sign looks off.
 
 In short: **benchmarking is how you assess the code; analysis is how you
 explain what the assessment found.**
-
-:::::::::::::::::::::::::::::::::::::::::::::::
-:::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::::::::
  

@@ -40,7 +40,7 @@ This is a note for instructor of this course who might need to use COSMA Azimuth
 ## Have you already done some benchmarking?
 
 Take a minute and think of a time in daily life when you compared two
-ways of doing something to see which was more efficent or faster,
+ways of doing something to see which was more efficient or faster,
 even if you never called it "benchmarking."
 
 :::::::::::::::::::::::: solution 
@@ -51,7 +51,7 @@ even if you never called it "benchmarking."
   actually gets you there faster.
 - Watching which supermarket checkout line is moving faster before
   joining one.
-- Comparing two meals how much calorie you will gain according to the your diet.
+- Comparing how many calories two meals contain, according to the your diet.
 
 Each of these is exactly what benchmarking a program does: measuring
 real performance under different conditions, then using that

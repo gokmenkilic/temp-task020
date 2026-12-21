@@ -65,7 +65,7 @@ measurement to decide what to do next.
 
 ## Glossary 
 
-As we go through the lesson, we will build a glossary covering the theory of performance analysis and optimisation. Please open [Glossary](reference.html#glossary) in a new tab and refer back it as you work through lesson.
+As we go through the lesson, we will build a glossary covering the theory of performance analysis and optimisation. Please open the [Glossary](reference.html#glossary) in a new tab and refer back it as you work through the lesson.
 
 ::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -89,7 +89,7 @@ where they should be, it will be issued for further tests. It will then switch t
 
 1. When you **benchmark** your code (e.g. measuring $S(p)$ and $E(p)$
 across different systems), which stage does that belong to assetments or analysis?
-2. Is "benchmarking" and "performance analysis" the same thing? Why or
+2. Are "benchmarking" and "performance analysis" the same thing? Why or
 why not?
 
 :::::::::::::::::::::::: solution
@@ -115,17 +115,17 @@ explain what the assessment found.**
 ## Amdahl's Law 
 ::::::::::::::::::::::::::::::::::::: callout
 
-It can be tricky to understand how much speedup parallelisation you can actually gain after benchmark your code.
-To figure out that we use **Amdahl's Law**. It describes how many processors you keep a problem, the part of the code that should run serially puts a limit on total speedup.
+It can be tricky to understand how much speedup you can actually gain from parallelisation after benchmarking your code.
+To work this out we use **Amdahl's Law**. It describes how many processors you keep a problem, the part of the code that should run serially puts a limit on total speedup.
 
 
-![The theoretical maximum speedup of an HPC described by Amdahl's law at above figure which shows logaritmic parallelization vs lineer speedup. Whether how much of code could be paralelized and how much speed up you would gain after it. As it is clear in the figure speedup restricly constrained by unparallelizable portion.The figure has taken from wikipedia: https://en.wikipedia.org/wiki/Amdahl%27s_law](episodes/fig/AmdahlsLaw.svg){alt='Amdahls law'}
+![The theoretical maximum speedup of an HPC described by Amdahl's law at above figure which shows logarithmic parallelization vs linear speedup. Whether how much of code could be parallelised and how much speed up you would gain after it. As it is clear in the figure speedup stricly constrained by unparallelizable portion.The figure is taken from wikipedia: https://en.wikipedia.org/wiki/Amdahl%27s_law](episodes/fig/AmdahlsLaw.svg){alt='Graph of speedup'}
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ## Speedup and Efficiency
 
-Two term we'll use throughout this lesson are
+Two terms we'll use throughout this lesson are
 **speedup** and **efficiency**.
 
 Speedup compares the time taken on one processor, $T(1)$, to the time
@@ -147,14 +147,14 @@ $S(p) = \dfrac{1}{(1 - f) + \dfrac{f}{p}}$
 As $p \to \infty$, speedup meets to $\dfrac{1}{1-f}$.
 
 ::::::::::::::::::::::::::::::::::::: callout
-Strong and weak scaling
+## Strong and weak scaling
 Amdahl's Law assumes the problem size stays fixed while you add processors. Measuring performance this way is called strong scaling. In practice, researchers often use extra processors to solve a bigger problem in the same time instead. This is called weak scaling, and it is described by Gustafson's Law, which is much more optimistic. We will meet both again in later episodes.
 :::::::::::::::::::::::::::::::::::::::::::::
 
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
-- Benchmarking measures how code performs, it doesn't explain why, and it doesn't fix anything in the code
+- Benchmarking measures how a code performs; it doesn't explain why, and it doesn't fix anything in the code
 - Performance work follows assessment, then analysis, then engineering
 - Speedup $S(p) = t(1)/t(p)$ and efficiency $E(p) = S(p)/p$ are quantified by Amdahl's Law, which shows that a code's non-parallelisable fraction caps its total achievable speedup
 - Profiling reveals where time is spent overall; tracing reveals the order in which events happened

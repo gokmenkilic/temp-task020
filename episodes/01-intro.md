@@ -13,14 +13,14 @@ exercises: 10 # exercise time in minutes
 ::::::::::::::::::::::::::::::::::::: objectives
 
 - Differentiate performance assessment, analysis and engineering
-- Explain why is it necessary to benchmark code without relying on exsiting version
+- Explain why is it necessary to benchmark code rather than relying on existing results
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-This lesson will introduces concept of benchmarking and with the theory behind it. The aim is not to analyse your code for you during the course,but show you how to assess your own code once the course is over. 
+This lesson introduces the concept of benchmarking and the theory behind it. The aim is not to analyse your code for you during the course,but to show you how to assess your own code once the course is over. 
 
-Altough there is no single standard way to benchmark a code,there are common fundementals. We will cover these and build them into a structured workflow that you can adapt to your own research andown performance assessments. Along the way we will introduce key metrics of benchmarking and collect them in the glossary of this course. By the end, you should be able to decide which metrics matter for your code, understand what each one tells you, and choose the right techniques to benchmark and assess it. 
+Although there is no single standard way to benchmark a code,there are common fundementals. We will cover these and build them into a structured workflow that you can adapt to your own research and own performance assessments. Along the way we will introduce key metrics of benchmarking and collect them in the glossary of this course. By the end, you should be able to decide which metrics matter for your code, understand what each one tells you, and choose the right techniques to benchmark and assess it. 
 
-It is assumed that the learner of this course has a limited knowledge of benchmarking, profiling and the algorithms used.  Before starting this course, it is assumed that the learner has:
+It is assumed that the learner of this course has a limited knowledge of benchmarking, profiling and the algorithms used. Before starting this course, it is assumed that the learner has:
 
  1. Has a code to be evaluated.
  2. Has a pre-defined metric which is a proxy for code performance (e.g. run time, ns per day, etc).

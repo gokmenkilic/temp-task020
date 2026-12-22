@@ -413,7 +413,7 @@
         
 <section id="aio-01-intro"><p>Content from <a href="01-intro.html">Introduction</a></p>
 <hr>
-<p>Last updated on 2026-11-25 |
+<p>Last updated on 2026-12-22 |
 
         <a href="https://github.com/gokmenkilic/temp-task020/edit/main/episodes/01-intro.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 30 minutes</p>
@@ -439,21 +439,21 @@
 <h3 class="card-title">Objectives</h3>
 <ul>
 <li>Differentiate performance assessment, analysis and engineering</li>
-<li>Explain why is it necessary to benchmark code without relying on
-exsiting version</li>
+<li>Explain why is it necessary to benchmark code rather than relying on
+existing results</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
 </div>
-<p>This lesson will introduces concept of benchmarking and with the
-theory behind it. The aim is not to analyse your code for you during the
-course,but show you how to assess your own code once the course is
+<p>This lesson introduces the concept of benchmarking and the theory
+behind it. The aim is not to analyse your code for you during the
+course,but to show you how to assess your own code once the course is
 over.</p>
-<p>Altough there is no single standard way to benchmark a code,there are
-common fundementals. We will cover these and build them into a
-structured workflow that you can adapt to your own research andown
+<p>Although there is no single standard way to benchmark a code,there
+are common fundementals. We will cover these and build them into a
+structured workflow that you can adapt to your own research and own
 performance assessments. Along the way we will introduce key metrics of
 benchmarking and collect them in the glossary of this course. By the
 end, you should be able to decide which metrics matter for your code,
@@ -473,10 +473,10 @@ it is performed; running the code on another system might give different
 performance characteristics.</li>
 </ol>
 <p>The last point is the reason you need to benchmark your code
-yourself. Some other published results, or results from a diffrent
-version of the code, were measured with diffrent combination of
-codeversion, compiler, libraries, input and machine. They are a useful
-starting point, however they can not tell you how your code bhhaves on
+yourself. Some other published results, or results from a different
+version of the code, were measured with different combination of code
+version, compiler, libraries, input and machine. They are a useful
+starting point, however they cannot tell you how your code behaves on
 your system.</p>
 <div id="accordionInstructor1" class="accordion instructor-note accordion-flush">
 <div class="accordion-item">
@@ -500,7 +500,7 @@ COSMA Azimuth. #fixme add link to training academy</p>
 <h3 class="callout-title">Have you already done some benchmarking?</h3>
 <div class="callout-content">
 <p>Take a minute and think of a time in daily life when you compared two
-ways of doing something to see which was more efficent or faster, even
+ways of doing something to see which was more efficient or faster, even
 if you never called it “benchmarking.”</p>
 </div>
 </div>
@@ -517,8 +517,8 @@ if you never called it “benchmarking.”</p>
 there faster.</li>
 <li>Watching which supermarket checkout line is moving faster before
 joining one.</li>
-<li>Comparing two meals how much calorie you will gain according to the
-your diet.</li>
+<li>Comparing how many calories two meals contain, according to the your
+diet.</li>
 </ul>
 <p>Each of these is exactly what benchmarking a program does: measuring
 real performance under different conditions, then using that measurement
@@ -536,11 +536,14 @@ to decide what to do next.</p>
 <h3 class="callout-title">Glossary</h3>
 <div class="callout-content">
 <p>As we go through the lesson, we will build a glossary covering the
-theory of performance analysis and optimisation. Please open <a href="reference.html#glossary">Glossary</a> in a new tab and refer back
-it as you work through lesson.</p>
-<div class="section level2">
-<h2 id="assessment-analysis-and-engineering">Assessment, analysis and engineering<a class="anchor" aria-label="anchor" href="#assessment-analysis-and-engineering"></a>
+theory of performance analysis and optimisation. Please open the <a href="reference.html#glossary">Glossary</a> in a new tab and refer back
+it as you work through the lesson.</p>
+</div>
+</div>
+</div>
+<section><h2 class="section-heading" id="assessment-analysis-and-engineering">Assessment, analysis and engineering<a class="anchor" aria-label="anchor" href="#assessment-analysis-and-engineering"></a>
 </h2>
+<hr class="half-width">
 <p>Performance work usually happens in three stages:</p>
 <ol style="list-style-type: decimal">
 <li>Performance assessment answers how well does the code perform? You
@@ -577,7 +580,7 @@ issued for further tests. It will then switch to analysis part.</p>
 <ol style="list-style-type: decimal">
 <li>When you <strong>benchmark</strong> your code (e.g. measuring <span class="math inline">\(S(p)\)</span> and <span class="math inline">\(E(p)\)</span> across different systems), which
 stage does that belong to assetments or analysis?</li>
-<li>Is “benchmarking” and “performance analysis” the same thing? Why or
+<li>Are “benchmarking” and “performance analysis” the same thing? Why or
 why not?</li>
 </ol>
 </div>
@@ -607,11 +610,7 @@ is how you explain what the assessment found.</strong></p>
 </div>
 </div>
 </div>
-</div>
-</div>
-</div>
-</div>
-<section><h2 class="section-heading" id="amdahls-law">Amdahl’s Law<a class="anchor" aria-label="anchor" href="#amdahls-law"></a>
+</section><section><h2 class="section-heading" id="amdahls-law">Amdahl’s Law<a class="anchor" aria-label="anchor" href="#amdahls-law"></a>
 </h2>
 <hr class="half-width">
 <div id="callout2" class="callout">
@@ -621,17 +620,17 @@ is how you explain what the assessment found.</strong></p>
 <span class="callout-header">Callout</span>
 <div class="callout-inner">
 <div class="callout-content">
-<p>It can be tricky to understand how much speedup parallelisation you
-can actually gain after benchmark your code. To figure out that we use
-<strong>Amdahl’s Law</strong>. It describes how many processors you keep
-a problem, the part of the code that should run serially puts a limit on
-total speedup.</p>
-<figure><img src="../fig/AmdahlsLaw.svg" alt="Amdahls law" class="figure mx-auto d-block"><div class="figcaption">The theoretical maximum speedup of an HPC
-described by Amdahl’s law at above figure which shows logaritmic
-parallelization vs lineer speedup. Whether how much of code could be
-paralelized and how much speed up you would gain after it. As it is
-clear in the figure speedup restricly constrained by unparallelizable
-portion.The figure has taken from wikipedia: <a href="https://en.wikipedia.org/wiki/Amdahl%27s_law" class="external-link uri">https://en.wikipedia.org/wiki/Amdahl%27s_law</a>
+<p>It can be tricky to understand how much speedup you can actually gain
+from parallelisation after benchmarking your code. To work this out we
+use <strong>Amdahl’s Law</strong>. It describes how many processors you
+keep a problem, the part of the code that should run serially puts a
+limit on total speedup.</p>
+<figure><img src="../fig/AmdahlsLaw.svg" alt="Graph of speedup" class="figure mx-auto d-block"><div class="figcaption">The theoretical maximum speedup of an HPC
+described by Amdahl’s law at above figure which shows logarithmic
+parallelization vs linear speedup. Whether how much of code could be
+parallelised and how much speed up you would gain after it. As it is
+clear in the figure speedup stricly constrained by unparallelizable
+portion.The figure is taken from wikipedia: <a href="https://en.wikipedia.org/wiki/Amdahl%27s_law" class="external-link uri">https://en.wikipedia.org/wiki/Amdahl%27s_law</a>
 </div>
 </figure>
 </div>
@@ -640,7 +639,7 @@ portion.The figure has taken from wikipedia: <a href="https://en.wikipedia.org/w
 </section><section><h2 class="section-heading" id="speedup-and-efficiency">Speedup and Efficiency<a class="anchor" aria-label="anchor" href="#speedup-and-efficiency"></a>
 </h2>
 <hr class="half-width">
-<p>Two term we’ll use throughout this lesson are
+<p>Two terms we’ll use throughout this lesson are
 <strong>speedup</strong> and <strong>efficiency</strong>.</p>
 <p>Speedup compares the time taken on one processor, <span class="math inline">\(T(1)\)</span>, to the time taken on <span class="math inline">\(p\)</span> processors, <span class="math inline">\(T(p)\)</span>:</p>
 <p><span class="math inline">\(S(p) = \dfrac{T(1)}{T(p)}\)</span></p>
@@ -654,19 +653,20 @@ is the fraction of the code that must run serially:</p>
 \dfrac{f}{p}}\)</span></p>
 <p>As <span class="math inline">\(p \to \infty\)</span>, speedup meets
 to <span class="math inline">\(\dfrac{1}{1-f}\)</span>.</p>
-<div id="callout3" class="callout">
+<div id="strong-and-weak-scaling" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
 </div>
 <span class="callout-header">Callout</span>
-<div class="callout-inner">
+<div id="strong-and-weak-scaling" class="callout-inner">
+<h3 class="callout-title">Strong and weak scaling</h3>
 <div class="callout-content">
-<p>Strong and weak scaling Amdahl’s Law assumes the problem size stays
-fixed while you add processors. Measuring performance this way is called
-strong scaling. In practice, researchers often use extra processors to
-solve a bigger problem in the same time instead. This is called weak
-scaling, and it is described by Gustafson’s Law, which is much more
-optimistic. We will meet both again in later episodes.</p>
+<p>Amdahl’s Law assumes the problem size stays fixed while you add
+processors. Measuring performance this way is called strong scaling. In
+practice, researchers often use extra processors to solve a bigger
+problem in the same time instead. This is called weak scaling, and it is
+described by Gustafson’s Law, which is much more optimistic. We will
+meet both again in later episodes.</p>
 </div>
 </div>
 </div>
@@ -678,8 +678,8 @@ optimistic. We will meet both again in later episodes.</p>
 <div class="callout-inner">
 <div class="callout-content">
 <ul>
-<li>Benchmarking measures how code performs, it doesn’t explain why, and
-it doesn’t fix anything in the code</li>
+<li>Benchmarking measures how a code performs; it doesn’t explain why,
+and it doesn’t fix anything in the code</li>
 <li>Performance work follows assessment, then analysis, then
 engineering</li>
 <li>Speedup <span class="math inline">\(S(p) = t(1)/t(p)\)</span> and
@@ -1287,7 +1287,7 @@ even though all threads look busy.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p><strong>Code A: tasks are too small.</strong> Concurrency is high,
 but creating and cleaning up each task costs more than the work inside
@@ -1552,7 +1552,7 @@ we increase the problem size and check efficiency comes back up to
 <button class="accordion-button instructor-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstructor1" aria-expanded="false" aria-controls="collapseInstructor1">
   <h3 class="accordion-header" id="headingInstructor1">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="edit-2"></i></div> Instructor Note </h3>
 </button>
-<div id="collapseInstructor1" class="accordion-collapse collapse" data-bs-parent="#accordionInstructor1" aria-labelledby="headingInstructor1">
+<div id="collapseInstructor1" class="accordion-collapse collapse" aria-labelledby="headingInstructor1" data-bs-parent="#accordionInstructor1">
 <div class="accordion-body">
 <p>Make sure that you are running example code in right kernel. If you
 spot anything odd to initilaze your kernel please kill and close all
@@ -1591,7 +1591,7 @@ across several physically separate nodes as inter-node.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <!-- fixme: probably some profiling with vtune can go here - not sure how it can squeeze plots, maybe sort of utulization or hotspot? -->
 </div>
@@ -2074,7 +2074,7 @@ interpret it.</p>
 <button class="accordion-button instructor-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstructor1" aria-expanded="false" aria-controls="collapseInstructor1">
   <h3 class="accordion-header" id="headingInstructor1">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="edit-2"></i></div> Instructor Note </h3>
 </button>
-<div id="collapseInstructor1" class="accordion-collapse collapse" data-bs-parent="#accordionInstructor1" aria-labelledby="headingInstructor1">
+<div id="collapseInstructor1" class="accordion-collapse collapse" aria-labelledby="headingInstructor1" data-bs-parent="#accordionInstructor1">
 <div class="accordion-body">
 <p>There could be naive implemenation of Darshan/kindof similar tool on
 Azimuth to show I/O metrics. PyDarshan could be an option.</p>
@@ -2203,7 +2203,7 @@ and classify it.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <table class="table">
 <thead><tr>
@@ -2252,7 +2252,7 @@ $C_{I/O} even though the I/O iitself has not become any faster?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
 <p>Always check that the output frequency matches that of production
 runs. For direct summation, the compute work grows like <span class="math inline">\(n^2\)</span> while the size of the output grows
@@ -2519,8 +2519,8 @@ any links that you are not going to use.
   "url": "https://gokmenkilic.github.io/temp-task020/instructor/aio.html",
   "identifier": "https://gokmenkilic.github.io/temp-task020/instructor/aio.html",
   "dateCreated": "2026-08-10",
-  "dateModified": "2026-12-15",
-  "datePublished": "2026-12-15"
+  "dateModified": "2026-12-22",
+  "datePublished": "2026-12-22"
 }
 
   </script><script>

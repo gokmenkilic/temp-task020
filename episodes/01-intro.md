@@ -111,7 +111,8 @@ In short: **benchmarking is how you assess the code; analysis is how you
 explain what the assessment found.**
 
 :::::::::::::::::::::::::::::::::::::::::::::
- 
+:::::::::::::::::::::::::::::::::::::::::::::::
+
 ## Amdahl's Law 
 ::::::::::::::::::::::::::::::::::::: callout
 

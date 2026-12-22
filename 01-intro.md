@@ -13,21 +13,21 @@ exercises: 10 # exercise time in minutes
 ::::::::::::::::::::::::::::::::::::: objectives
 
 - Differentiate performance assessment, analysis and engineering
-- Explain why is it necessary to benchmark code without relying on exsiting version
+- Explain why is it necessary to benchmark code rather than relying on existing results
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-This lesson will introduces concept of benchmarking and with the theory behind it. The aim is not to analyse your code for you during the course,but show you how to assess your own code once the course is over. 
+This lesson introduces the concept of benchmarking and the theory behind it. The aim is not to analyse your code for you during the course,but to show you how to assess your own code once the course is over. 
 
-Altough there is no single standard way to benchmark a code,there are common fundementals. We will cover these and build them into a structured workflow that you can adapt to your own research andown performance assessments. Along the way we will introduce key metrics of benchmarking and collect them in the glossary of this course. By the end, you should be able to decide which metrics matter for your code, understand what each one tells you, and choose the right techniques to benchmark and assess it. 
+Although there is no single standard way to benchmark a code,there are common fundementals. We will cover these and build them into a structured workflow that you can adapt to your own research and own performance assessments. Along the way we will introduce key metrics of benchmarking and collect them in the glossary of this course. By the end, you should be able to decide which metrics matter for your code, understand what each one tells you, and choose the right techniques to benchmark and assess it. 
 
-It is assumed that the learner of this course has a limited knowledge of benchmarking, profiling and the algorithms used.  Before starting this course, it is assumed that the learner has:
+It is assumed that the learner of this course has a limited knowledge of benchmarking, profiling and the algorithms used. Before starting this course, it is assumed that the learner has:
 
  1. Has a code to be evaluated.
  2. Has a pre-defined metric which is a proxy for code performance (e.g. run time, ns per day, etc).
  3. Has sufficient knowledge of the code to know how to modify compiler flags and algorithms within it.
  4. Awareness that benchmarking might be specific to the system on which it is performed; running the code on another system might give different performance characteristics.
 
-The last point is the reason you need to benchmark your code yourself. Some other published results, or results from a diffrent version of the code, were measured with diffrent combination of codeversion, compiler, libraries, input and machine. They are a useful starting point, however they can not tell you how your code bhhaves on your system.
+The last point is the reason you need to benchmark your code yourself. Some other published results, or results from a different version of the code, were measured with different combination of code version, compiler, libraries, input and machine. They are a useful starting point, however they cannot tell you how your code behaves on your system.
 
 :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
 
@@ -40,7 +40,7 @@ This is a note for instructor of this course who might need to use COSMA Azimuth
 ## Have you already done some benchmarking?
 
 Take a minute and think of a time in daily life when you compared two
-ways of doing something to see which was more efficent or faster,
+ways of doing something to see which was more efficient or faster,
 even if you never called it "benchmarking."
 
 :::::::::::::::::::::::: solution 
@@ -51,7 +51,7 @@ even if you never called it "benchmarking."
   actually gets you there faster.
 - Watching which supermarket checkout line is moving faster before
   joining one.
-- Comparing two meals how much calorie you will gain according to the your diet.
+- Comparing how many calories two meals contain, according to the your diet.
 
 Each of these is exactly what benchmarking a program does: measuring
 real performance under different conditions, then using that
@@ -65,7 +65,9 @@ measurement to decide what to do next.
 
 ## Glossary 
 
-As we go through the lesson, we will build a glossary covering the theory of performance analysis and optimisation. Please open [Glossary](reference.html#glossary) in a new tab and refer back it as you work through lesson.
+As we go through the lesson, we will build a glossary covering the theory of performance analysis and optimisation. Please open the [Glossary](reference.html#glossary) in a new tab and refer back it as you work through the lesson.
+
+::::::::::::::::::::::::::::::::::::::::::::::
 
 ## Assessment, analysis and engineering
 
@@ -87,7 +89,7 @@ where they should be, it will be issued for further tests. It will then switch t
 
 1. When you **benchmark** your code (e.g. measuring $S(p)$ and $E(p)$
 across different systems), which stage does that belong to assetments or analysis?
-2. Is "benchmarking" and "performance analysis" the same thing? Why or
+2. Are "benchmarking" and "performance analysis" the same thing? Why or
 why not?
 
 :::::::::::::::::::::::: solution
@@ -108,25 +110,23 @@ the doctor ordering follow-up tests once a vital sign looks off.
 In short: **benchmarking is how you assess the code; analysis is how you
 explain what the assessment found.**
 
+:::::::::::::::::::::::::::::::::::::::::::::
 :::::::::::::::::::::::::::::::::::::::::::::::
-:::::::::::::::::::::::::::::::::::::::::::::
 
-:::::::::::::::::::::::::::::::::::::::::::::
- 
 ## Amdahl's Law 
 ::::::::::::::::::::::::::::::::::::: callout
 
-It can be tricky to understand how much speedup parallelisation you can actually gain after benchmark your code.
-To figure out that we use **Amdahl's Law**. It describes how many processors you keep a problem, the part of the code that should run serially puts a limit on total speedup.
+It can be tricky to understand how much speedup you can actually gain from parallelisation after benchmarking your code.
+To work this out we use **Amdahl's Law**. It describes how many processors you keep a problem, the part of the code that should run serially puts a limit on total speedup.
 
 
-![The theoretical maximum speedup of an HPC described by Amdahl's law at above figure which shows logaritmic parallelization vs lineer speedup. Whether how much of code could be paralelized and how much speed up you would gain after it. As it is clear in the figure speedup restricly constrained by unparallelizable portion.The figure has taken from wikipedia: https://en.wikipedia.org/wiki/Amdahl%27s_law](episodes/fig/AmdahlsLaw.svg){alt='Amdahls law'}
+![The theoretical maximum speedup of an HPC described by Amdahl's law at above figure which shows logarithmic parallelization vs linear speedup. Whether how much of code could be parallelised and how much speed up you would gain after it. As it is clear in the figure speedup stricly constrained by unparallelizable portion.The figure is taken from wikipedia: https://en.wikipedia.org/wiki/Amdahl%27s_law](episodes/fig/AmdahlsLaw.svg){alt='Graph of speedup'}
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ## Speedup and Efficiency
 
-Two term we'll use throughout this lesson are
+Two terms we'll use throughout this lesson are
 **speedup** and **efficiency**.
 
 Speedup compares the time taken on one processor, $T(1)$, to the time
@@ -148,14 +148,14 @@ $S(p) = \dfrac{1}{(1 - f) + \dfrac{f}{p}}$
 As $p \to \infty$, speedup meets to $\dfrac{1}{1-f}$.
 
 ::::::::::::::::::::::::::::::::::::: callout
-Strong and weak scaling
+## Strong and weak scaling
 Amdahl's Law assumes the problem size stays fixed while you add processors. Measuring performance this way is called strong scaling. In practice, researchers often use extra processors to solve a bigger problem in the same time instead. This is called weak scaling, and it is described by Gustafson's Law, which is much more optimistic. We will meet both again in later episodes.
 :::::::::::::::::::::::::::::::::::::::::::::
 
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
-- Benchmarking measures how code performs, it doesn't explain why, and it doesn't fix anything in the code
+- Benchmarking measures how a code performs; it doesn't explain why, and it doesn't fix anything in the code
 - Performance work follows assessment, then analysis, then engineering
 - Speedup $S(p) = t(1)/t(p)$ and efficiency $E(p) = S(p)/p$ are quantified by Amdahl's Law, which shows that a code's non-parallelisable fraction caps its total achievable speedup
 - Profiling reveals where time is spent overall; tracing reveals the order in which events happened

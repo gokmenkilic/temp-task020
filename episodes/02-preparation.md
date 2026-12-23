@@ -91,7 +91,7 @@ previous run's results.
 
 - Preparing a benchmark starts with closing the knowledge gap between the code owner and the analyst, using a checklist 
 - A representative benchmark is an application benchmark, not a synthetic one, structured around preparation, iterate steps, interpretation 
-- Giving each environment and compiler setup in a deploy script helps run and compare them safely 
+- Defining each environment and compiler seti-up in a deploy script makes it safe to run and compare them 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 [r-markdown]: https://rmarkdown.rstudio.com/

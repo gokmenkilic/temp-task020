@@ -1,5 +1,5 @@
 ---
-title: " Benchmark Preparation"
+title:" Benchmark Preparation"
 teaching: 15 # teaching time in minutes
 exercises: 5 # exercise time in minutes
 ---
@@ -14,13 +14,13 @@ exercises: 5 # exercise time in minutes
 ::::::::::::::::::::::::::::::::::::: objectives
 
 - Apply a checklist to benchmark a code
-- Prepare enviorment and name benchmark cases in order
+- Prepare environment and name benchmark cases in order
 - Choose a representative problem size
-- Report a benchmark and report it
+- Run a benchmark and report its results
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-In this subsection, we will look at how to prepare a benchmark case to see the performance of the code. It usally calls "pre-assessment" (e.g. defining charctesistics of benchmark, preparing the compiler setup etc). As all domains could differentiate from one to other in terms of algoritmic complexity and behaviour etc, we will treat the code like a black-box and prepare the setup based on some rules. This rules can be checked via a checklist to identify basic informations from code. This informations will help the person that will run the benchmark between the code owner. Because it is not always the case we benchmark our own codes. It generally carries out via external people who might be unfamillar to our domain. Without previous knowledge of code, the checklist will help us to understand underlying characteristics of code and its behaviour on targeting machine. 
+In this episode, we will look at how to prepare a benchmark case to see the performance of the code. This is usally called "pre-assessment" (e.g. defining characteristics of benchmark, preparing the compiler setup etc). Since domains differ from one another in terms of algorithmic complexity and behaviour etc, we will treat the code as a black-box and prepare the setup based on some rules. These rules can bechecked via a checklist to identify basic informations from code. This information helps to close the gap between the code owner and the person who will run the benchmark, because we do not always the case we benchmark our own codes. It is often carried out by external people who might be unfamiliar to our domain. Without previous knowledge of the code, the checklist will help us to understand underlying characteristics of code and its behaviour on target machine. 
 
 ## Checklist
 

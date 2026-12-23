@@ -25,7 +25,8 @@ In this episode, we will look at how to prepare a benchmark case to see the perf
 ## Checklist
 
 ::::::::::::::::::::::::::::::::::::::::::::::callout
-Before starting benchmark the code and analysis it, it is expected to fill the knowledge gap between owner of the code and benchmark analyst. Below points reflects initial checks for code:
+
+Before benchmarking and analysing the code,we need to close the knowledge gap between owner of the code and the benchmark analyst. The points below are the initial checks for code:
  
  1. An archive that contains all files,
  2. Relying on a static files (making sure that the files for benchmarking is not going to be changed during the analysis),
